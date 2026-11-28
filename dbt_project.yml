@@ -45,14 +45,17 @@ models:
         +materialized: table
         +format: parquet
         +s3_data_naming: table
+        +schema: demografia
       staging:
         +materialized: table
         +file_format: parquet
         +s3_data_naming: table
+        +schema: demografia
       augmented:
         +materialized: table
         +file_format: parquet
         +s3_data_naming: table
+        +schema: demografia
 
 
     saude:
@@ -72,6 +75,22 @@ models:
         +s3_data_naming: table
         +schema: saude
 
+    social:
+      refined:
+        +materialized: table
+        +format: parquet
+        +s3_data_naming: table
+        +schema: social
+      staging:
+        +materialized: table
+        +format: parquet
+        +s3_data_naming: table
+        +schema: social
+      augmented:
+        +materialized: table
+        +format: parquet
+        +s3_data_naming: table
+        +schema: social
 
     master_data:
       augmented:

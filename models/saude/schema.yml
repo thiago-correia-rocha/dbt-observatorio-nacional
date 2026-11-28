@@ -19,6 +19,7 @@ sources:
       - name: raw_datasus_covid_tl_202402
       - name: raw_datasus_covid_tl_202501
       - name: raw_datasus_covid_tl_202502
+      - name: raw_datasus_covid_vac_mun
 
 models:
 - name: rfn_datasus_covid_caso

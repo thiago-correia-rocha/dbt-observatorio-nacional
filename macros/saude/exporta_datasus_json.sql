@@ -7,8 +7,13 @@
     {% endif %}
 
     {% if export == 'covid-caso' %}
-       {% set  campos = ['cod_ibge','nivel','url','vacinados','vacinados_2_dose','vacinados_dose_unica','imunizados','vacinados_3_dose','vacinas_aplicadas','recuperados','testes'] %}
+       {% set  campos = ['cod_ibge','nivel','descricao','covid_obit','obit_perct','covid_caso','caso_perct','covid_obit_100_mil','covid_caso_100_mil','ranking_estadual','ranking_nacional'] %}
     {% endif %}
+
+    {% if export == 'covid-vac' %}
+       {% set  campos = ['cod_ibge','nivel','descricao','vacinado','recuperado','suspeito','teste','ranking_estadual','ranking_nacional'] %}
+    {% endif %}
+
 
     {% if export == 'covid-caso-tl' %}
        {% set  campos = ['cod_ibge','nivel','data','casosacumulado','casosacumulado_perct','obitosacumulado ','obitosacumulado_perct','casosnovos','obitosNovos','Recuperadosnovos','emAcompanhamentoNovos'] %}

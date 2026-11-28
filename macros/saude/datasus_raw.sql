@@ -343,4 +343,30 @@
         location '{{ bucket() }}/raw/saude/datasus/parquet/raw_datasus_covid_tl_202502/'
     {% endcall %}
 
+    {% call statement() %}
+        create external table if not exists saude.raw_datasus_covid_vac_mun (
+                date string,
+                state string,
+                city string,
+                ibgeID string,
+                dose string,
+                vaccine string,
+                sex string,
+                age string,
+                count string,
+                pop2021  string
+        )
+        row format serde
+            'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+        with serdeproperties (
+            'separatorChar' = ',',
+            'quoteChar' = '"',
+            'escapeChar' = '\\'
+        )
+        stored as textfile
+        location '{{ bucket() }}/raw/saude/datasus/csv/raw_covid_vac_mun/'
+        tblproperties (
+            'skip.header.line.count' = '1'
+        );
+    {% endcall %}
 {% endmacro %}

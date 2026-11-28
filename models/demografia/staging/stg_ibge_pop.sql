@@ -216,6 +216,7 @@ and m.nivel = h.nivel
 and m.faixa_etaria = h.faixa_etaria
 ),
 
+
 norte as (
 select
     '1' as cod_ibge,
@@ -304,14 +305,77 @@ select * from sudeste union all
 select * from sul union all
 select * from centro_oeste
 ),
-
-final as (
+ranking_geral as (
     select
         *,
-        dense_rank() over (partition by nivel, faixa_etaria order by pop_total desc) as ranking
+        dense_rank() over (partition by nivel, faixa_etaria order by pop_total desc) as ranking_nacional
     from cte_union
+),
+ranking_municipios as (
+    select
+        *,
+        dense_rank() over (partition by substring(cod_ibge, 1, 2), faixa_etaria order by pop_total desc) as ranking_estadual,
+        cast(null as bigint) as ranking_nacional
+    from cte_union
+    where nivel = 'MU'
+),
+ranking as (
+    select
+        r.*,
+        m.ranking_estadual
+    from ranking_geral r
+    left join ranking_municipios m
+        on r.cod_ibge = m.cod_ibge
+       and r.faixa_etaria = m.faixa_etaria
+       and r.nivel = 'MU'
+),
+perct_pop_regiao as (
+    select
+        cod_ibge,
+        faixa_etaria,
+        round(cast(sum(pop_total) as double)/(select sum(pop_total) from ranking where nivel = 'BR' and faixa_etaria = 'Total'), 4) as pop_perct
+    from ranking
+    where nivel = 'REGIAO' and faixa_etaria = 'Total'
+    group by cod_ibge,faixa_etaria
+),
+perct_pop_uf as (
+    select
+        cod_ibge,
+        faixa_etaria,
+        round(cast(sum(pop_total) as double )/(select sum(pop_total) from ranking where nivel = 'BR' and faixa_etaria = 'Total'), 4) as pop_perct
+    from ranking
+    where nivel = 'UF' and faixa_etaria = 'Total'
+    group by cod_ibge,faixa_etaria
+),
+perct_pop_mu as (
+    select
+        r.cod_ibge,
+        r.faixa_etaria,
+        round(
+            cast(sum(r.pop_total) as double precision) /
+                (select sum(pop_total)from ranking where nivel = 'UF' and faixa_etaria = 'Total'
+                  and cast(cod_ibge as varchar) = substr(cast(r.cod_ibge as varchar), 1, 2)
+                ),
+            4
+        ) as pop_perct
+    from ranking r
+    where r.nivel = 'MU' and r.faixa_etaria = 'Total'
+    group by r.cod_ibge, r.faixa_etaria
+),
+perct_pop as (
+    select * from perct_pop_regiao union all
+    select * from perct_pop_uf union all
+    select * from perct_pop_mu
+),
+final as (
+select
+    ranking.*,
+    perct.pop_perct
+from ranking
+left join perct_pop perct
+on ranking.cod_ibge = perct.cod_ibge
+and ranking.faixa_etaria = perct.faixa_etaria
 )
-
 select
     *,
     cast(current_timestamp as timestamp) as refresh_dt

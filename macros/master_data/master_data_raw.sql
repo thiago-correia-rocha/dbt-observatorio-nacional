@@ -77,4 +77,27 @@
         );
     {% endcall %}
 
+    {% call statement() %}
+        create external table if not exists master_data.raw_md_siafi_ibge (
+            cod_siafi string,
+            cnpj_prefeitura string ,
+            municipio string,
+            uf string,
+            cod_ibge string
+        )
+        row format serde
+            'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+        with serdeproperties (
+            'separatorChar' = ';',
+            'quoteChar' = '"',
+            'escapeChar' = '\\'
+        )
+        stored as textfile
+        location '{{ bucket() }}/raw/master_data/csv/raw_md_siafi_ibge/'
+        tblproperties (
+            'skip.header.line.count' = '0'
+        );
+    {% endcall %}
+
+
 {% endmacro %}

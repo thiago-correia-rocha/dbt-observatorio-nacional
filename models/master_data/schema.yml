@@ -6,6 +6,7 @@ sources:
       - name: raw_md_geo
       - name: raw_md_data
       - name: raw_md_portal
+      - name: raw_md_siafi_ibge
 
 models:
 - name: dim_md_geo

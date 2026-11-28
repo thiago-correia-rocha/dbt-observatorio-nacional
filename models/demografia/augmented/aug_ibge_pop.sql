@@ -24,7 +24,10 @@ select
     pop.mulheres_pop_perct,
     pop.homens_pop,
     pop.homens_pop_perct,
-    pop.ranking as pop_ranking,
+    pop.ranking_nacional as pop_ranking_nacional,
+    pop.ranking_estadual as pop_ranking_estadual,
+    pop.pop_perct as pop_perct,
+
     case
         when pop.pop_total != 0
         then round(cast(pop.pop_total  as double) / cast(hab.col_total as double),2)
