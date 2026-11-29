@@ -14,7 +14,9 @@ select
     geo.descricao,
     stg.qtd_favorecido,
     round(cast(stg.qtd_favorecido as double) / pop.pop_total, 4) as pop_favorecido_perct,
-    stg.valor_parcela
+    stg.valor_parcela,
+    stg.valor_medio_parcela,
+    stg.qtd_municipios
 from {{ ref('stg_portal_transparencia_benefi') }} stg
 left join {{ ref('dim_md_geo') }} geo
 on stg.cod_ibge = geo.cod_ibge

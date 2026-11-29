@@ -3,7 +3,7 @@
     {% set bucket ='s3://observatorio-nacional-fs/' ~ layer  ~'/social/portal_transparencia/json/' ~ table_name.identifier ~ '/' ~ export ~ '/'  %}
 
     {% if export == 'beneficio-geral' %}
-       {% set  campos = ['cod_ibge','nivel','descricao','qtd_favorecido','pop_favorecido_perct','valor_parcela'] %}
+       {% set  campos = ['cod_ibge','nivel','descricao','qtd_favorecido','pop_favorecido_perct','valor_parcela','qtd_municipios','valor_medio_parcela','ranking_estadual','ranking_nacional'] %}
     {% endif %}
 
 
