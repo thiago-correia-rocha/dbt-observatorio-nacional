@@ -20,8 +20,8 @@ select
     bolsa.nome_favorecido ,
     bolsa.valor_parcela ,
     cast(current_timestamp as timestamp) as refresh_dt,
-    substring(mes_competencia, 1,4) as ano,
-    substring(mes_competencia, 5,2) as mes
+    ano,
+    mes
 from {{ source('social', 'raw_pt_novo_bolsa') }}  bolsa
 left join {{ source('master_data', 'raw_md_siafi_ibge') }} siafi
 on lpad(trim(bolsa.codigo_municipio_siafi), 4, '0') = lpad(trim(siafi.cod_siafi), 4, '0')

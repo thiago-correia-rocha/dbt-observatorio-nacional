@@ -11,7 +11,7 @@
     {% endif %}
 
     {% if export == 'covid-vac' %}
-       {% set  campos = ['cod_ibge','nivel','descricao','vacinado','recuperado','suspeito','teste','ranking_estadual','ranking_nacional'] %}
+       {% set  campos = ['cod_ibge','nivel','descricao','faixa_etaria','vacinado','recuperado','suspeito','teste','ranking_estadual','ranking_nacional'] %}
     {% endif %}
 
 

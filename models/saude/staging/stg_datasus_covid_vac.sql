@@ -104,12 +104,25 @@ faixa_total AS (
     GROUP BY 1, 2, 3, 4, 5
 ),
 
-final AS (
+main AS (
     SELECT * FROM br_regiao_uf_mun
     UNION ALL
     SELECT * FROM faixa_total
-)
+),
 
+final as (
+    select
+        cod_ibge,
+        nivel,
+        faixa_etaria,
+        SUM(vacinado) AS vacinado,
+        SUM(recuperado) AS recuperado,
+        SUM(suspeito) AS suspeito,
+        SUM(teste) AS teste
+    from main
+    where faixa_etaria = 'Total'
+    group by 1,2,3
+)
 SELECT
     *,
     cast(current_timestamp AS timestamp) AS refresh_dt

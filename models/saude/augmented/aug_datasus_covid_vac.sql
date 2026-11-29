@@ -12,8 +12,6 @@ select
     vac.cod_ibge,
     vac.nivel,
     geo.descricao,
-    vac.vacina,
-    vac.genero,
     vac.faixa_etaria,
     vac.vacinado,
     vac.recuperado,
