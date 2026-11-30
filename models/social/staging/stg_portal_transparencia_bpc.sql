@@ -1,68 +1,77 @@
 {{ config(
-        tags = ['social','portal da transparência', 'benefícios', 'bolsa família'],
+        tags = ['social','portal da transparência', 'benefícios', 'bpc'],
         s3_data_dir = bucket() ~ '/staging/social/portal_transparencia/parquet/'
 ) }}
 
 with
 -- MU
-municipio_novo_bolsa as (
+municipio_bpc as (
     select
         cod_ibge,
         'MU' nivel,
-        count(distinct nis_favorecido) as qtd_favorecido ,
+        ano,
+        'BPC' as beneficio,
+        count(distinct nis_beneficiario) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_novo_bolsa') }}
-    group by 1,2
+    from {{ ref('rfn_portal_transparencia_bpc') }}
+    group by 1,2,3
 ),
 
 -- BR
-brasil_novo_bolsa as (
+brasil_bpc as (
     select
         '76' as cod_ibge,
         'BR' nivel,
-        count(distinct nis_favorecido) as qtd_favorecido ,
+        ano,
+        'BPC' as beneficio,
+        count(distinct nis_beneficiario) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_novo_bolsa') }}
-    group by 1,2
+    from {{ ref('rfn_portal_transparencia_bpc') }}
+    group by 1,2,3
 ),
 
 -- UF
-uf_novo_bolsa as (
+uf_bpc as (
     select
         substring(cod_ibge, 1, 2) as cod_ibge,
         'UF' nivel,
-        count(distinct nis_favorecido) as qtd_favorecido ,
+        ano,
+        'BPC' as beneficio,
+        count(distinct nis_beneficiario) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_novo_bolsa') }}
-    group by 1,2
+    from {{ ref('rfn_portal_transparencia_bpc') }}
+    group by 1,2,3
 ),
 
 -- REGIÃO
-regiao_novo_bolsa as (
+regiao_bpc as (
     select
         substring(cod_ibge, 1, 1) as cod_ibge,
         'REGIAO' nivel,
-        count(distinct nis_favorecido) as qtd_favorecido ,
+        ano,
+        'Novo Bolsa Família' as beneficio,
+        count(distinct nis_beneficiario) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_novo_bolsa') }}
-    group by 1,2
+    from {{ ref('rfn_portal_transparencia_bpc') }}
+    group by 1,2,3
 ),
 
 
 -- Consolidação dos quatro níveis geográficos
 final as (
-    select * from municipio_novo_bolsa
+    select * from municipio_bpc
     union all
-    select * from brasil_novo_bolsa
+    select * from brasil_bpc
     union all
-    select * from uf_novo_bolsa
+    select * from uf_bpc
     union all
-    select * from regiao_novo_bolsa
+    select * from regiao_bpc
 )
+
 
 ----
 select

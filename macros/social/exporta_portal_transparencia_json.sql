@@ -2,10 +2,13 @@
 
     {% set bucket ='s3://observatorio-nacional-fs/' ~ layer  ~'/social/portal_transparencia/json/' ~ table_name.identifier ~ '/' ~ export ~ '/'  %}
 
-    {% if export == 'beneficio-geral' %}
-       {% set  campos = ['cod_ibge','nivel','descricao','qtd_favorecido','pop_favorecido_perct','valor_parcela','qtd_municipios','valor_medio_parcela','ranking_estadual','ranking_nacional'] %}
+    {% if export == 'beneficio-novo-bolsa' %}
+       {% set  campos = ['cod_ibge','nivel','descricao','ano','beneficio','qtd_favorecido','comparativo_beneficiario','comparativo_valor','pop_favorecido_perct','valor_parcela','qtd_municipios','valor_medio_parcela','ranking_estadual','ranking_nacional'] %}
     {% endif %}
 
+    {% if export == 'beneficio-bpc' %}
+       {% set  campos = ['cod_ibge','nivel','descricao','ano','beneficio','qtd_favorecido','comparativo_beneficiario','comparativo_valor','pop_favorecido_perct','valor_parcela','qtd_municipios','valor_medio_parcela','ranking_estadual','ranking_nacional'] %}
+    {% endif %}
 
 
     {% if execute %}

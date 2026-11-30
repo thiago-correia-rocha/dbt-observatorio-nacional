@@ -315,4 +315,43 @@
     {% call statement('repair_raw_pt_seguro_defeso') %}
     msck repair table social.raw_pt_seguro_defeso;
     {% endcall %}
+
+
+    {% call statement('drop_raw_pt_seguro_defeso') %}
+        drop table if exists social.raw_pt_seguro_defeso;
+    {% endcall %}
+
+    {% call statement('create_raw_pt_bpc') %}
+        create external table if not exists social.raw_pt_bpc (
+            mes_competencia string,
+            mes_referencia string,
+            uf string,
+            codigo_municipio_siafi string,
+            nome_municipio string,
+            cpf_favorecido string,
+            nis_favorecido string,
+            nome_favorecido string,
+            valor_parcela string
+        )
+        partitioned by (
+            ano string,
+            mes string
+        )
+        stored as parquet
+        location 's3://observatorio-nacional-fs/raw/social/portal_transparencia/parquet/bpc/'
+        tblproperties (
+            'projection.enabled' = 'true',
+            'projection.ano.type' = 'integer',
+            'projection.ano.range' = '2020,2035',
+            'projection.mes.type' = 'integer',
+            'projection.mes.range' = '1,12',
+            'projection.mes.digits' = '2',
+            'storage.location.template' = 's3://observatorio-nacional-fs/raw/social/portal_transparencia/parquet/bpc/ano=${ano}/mes=${mes}/'
+        )
+    {% endcall %}
+
+    {% call statement('repair_raw_pt_bpc') %}
+        msck repair table social.raw_pt_bpc;
+    {% endcall %}
+
 {% endmacro %}
