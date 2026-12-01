@@ -11,8 +11,7 @@ municipio_pe as (
         'MU' nivel,
         ano,
         'Pé de Meia' as beneficio,
-        --Contagem de beneficiario. Quando o beneficiario é menor de idade, contar o responsável
-        count(distinct coalesce(nullif(trim(nis_beneficiario), ''),nullif(trim(nis_responsavel), ''))) as qtd_favorecido,
+        count(distinct nis_beneficiario) as qtd_favorecido,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
     from {{ ref('rfn_portal_transparencia_pe_de_meia') }}
@@ -26,7 +25,7 @@ brasil_pe as (
         'BR' nivel,
         ano,
         'Pé de Meia' as beneficio,
-        count(distinct coalesce(nullif(trim(nis_beneficiario), ''),nullif(trim(nis_responsavel), ''))) as qtd_favorecido,
+        count(distinct nis_beneficiario) as qtd_favorecido,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
     from {{ ref('rfn_portal_transparencia_pe_de_meia') }}
@@ -40,7 +39,7 @@ uf_pe as (
         'UF' nivel,
         ano,
         'Pé de Meia' as beneficio,
-        count(distinct coalesce(nullif(trim(nis_beneficiario), ''),nullif(trim(nis_responsavel), ''))) as qtd_favorecido,
+        count(distinct nis_beneficiario) as qtd_favorecido,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
     from {{ ref('rfn_portal_transparencia_pe_de_meia') }}
@@ -54,7 +53,7 @@ regiao_pe as (
         'REGIAO' nivel,
         ano,
         'Pé de Meia' as beneficio,
-        count(distinct coalesce(nullif(trim(nis_beneficiario), ''),nullif(trim(nis_responsavel), ''))) as qtd_favorecido,
+        count(distinct nis_beneficiario) as qtd_favorecido,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
     from {{ ref('rfn_portal_transparencia_pe_de_meia') }}
