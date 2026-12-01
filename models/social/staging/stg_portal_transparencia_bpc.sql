@@ -52,7 +52,7 @@ regiao_bpc as (
         substring(cod_ibge, 1, 1) as cod_ibge,
         'REGIAO' nivel,
         ano,
-        'Novo Bolsa Família' as beneficio,
+        'BPC' as beneficio,
         count(distinct nis_beneficiario) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios

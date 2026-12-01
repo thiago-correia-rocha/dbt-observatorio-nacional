@@ -6,3 +6,5 @@ sources:
       - name: raw_pt_gas_do_povo
       - name: raw_pt_novo_bolsa
       - name: raw_pt_bpc
+      - name: raw_pt_peti
+      - name: raw_pt_pe_de_meia

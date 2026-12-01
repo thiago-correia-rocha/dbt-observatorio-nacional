@@ -253,11 +253,11 @@
     create external table if not exists social.raw_pt_peti (
         mes_referencia string,
         uf string,
-        codigo_municipio_siafi string,
-        nome_municipio_siafi string,
-        nis_beneficiario string,
-        nome_beneficiario string,
-        situacao string,
+        codigo_siafi_municipio string,
+        nome_municipio string,
+        nis_favorecido string,
+        nome_favorecido string,
+        situacao_beneficio string,
         valor_parcela string
     )
     partitioned by (
@@ -317,8 +317,8 @@
     {% endcall %}
 
 
-    {% call statement('drop_raw_pt_seguro_defeso') %}
-        drop table if exists social.raw_pt_seguro_defeso;
+    {% call statement('drop_raw_raw_pt_bpc') %}
+        drop table if exists social.raw_pt_bpc;
     {% endcall %}
 
     {% call statement('create_raw_pt_bpc') %}
@@ -328,9 +328,9 @@
             uf string,
             codigo_municipio_siafi string,
             nome_municipio string,
-            cpf_favorecido string,
-            nis_favorecido string,
-            nome_favorecido string,
+            cpf_beneficiario string,
+            nis_beneficiario string,
+            nome_beneficiario string,
             valor_parcela string
         )
         partitioned by (
@@ -354,4 +354,44 @@
         msck repair table social.raw_pt_bpc;
     {% endcall %}
 
+
+
+    {% call statement('drop_raw_pt_pe_de_meia') %}
+        drop table if exists social.raw_pt_pe_de_meia;
+    {% endcall %}
+
+    {% call statement('raw_pt_pe_de_meia') %}
+        create external table if not exists social.raw_pt_pe_de_meia (
+            mes_folha string,
+            mes_referencia string,
+            uf string,
+            codigo_municipio_siafi string,
+            nome_municipio string,
+            cpf_beneficiario string,
+            nis_beneficiario string,
+            nis_responsavel string,
+            etapa_ensino string,
+            nome_beneficiario string,
+            valor_parcela string
+        )
+        partitioned by (
+            ano string,
+            mes string
+        )
+        stored as parquet
+        location 's3://observatorio-nacional-fs/raw/social/portal_transparencia/parquet/pe-de-meia/'
+        tblproperties (
+            'projection.enabled' = 'true',
+            'projection.ano.type' = 'integer',
+            'projection.ano.range' = '2020,2035',
+            'projection.mes.type' = 'integer',
+            'projection.mes.range' = '1,12',
+            'projection.mes.digits' = '2',
+            'storage.location.template' = 's3://observatorio-nacional-fs/raw/social/portal_transparencia/parquet/pe-de-meia/ano=${ano}/mes=${mes}/'
+        )
+    {% endcall %}
+
+    {% call statement('repair_raw_pt_pe_de_meia') %}
+        msck repair table social.raw_pt_pe_de_meia;
+    {% endcall %}
 {% endmacro %}

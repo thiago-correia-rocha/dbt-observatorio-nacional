@@ -30,7 +30,7 @@
         tblproperties (
             'projection.enabled' = 'true',
             'projection.ano.type' = 'integer',
-            'projection.ano.range' = '2020,2035',
+            'projection.ano.range' = '2013,2035',
             'projection.mes.type' = 'integer',
             'projection.mes.range' = '1,12',
             'projection.mes.digits' = '2',
@@ -73,7 +73,7 @@
         tblproperties (
             'projection.enabled' = 'true',
             'projection.ano.type' = 'integer',
-            'projection.ano.range' = '2020,2035',
+            'projection.ano.range' = '2013,2035',
             'projection.mes.type' = 'integer',
             'projection.mes.range' = '1,12',
             'projection.mes.digits' = '2',
@@ -116,7 +116,7 @@
         tblproperties (
             'projection.enabled' = 'true',
             'projection.ano.type' = 'integer',
-            'projection.ano.range' = '2020,2035',
+            'projection.ano.range' = '2013,2035',
             'projection.mes.type' = 'integer',
             'projection.mes.range' = '1,12',
             'projection.mes.digits' = '2',
@@ -152,7 +152,7 @@
         tblproperties (
             'projection.enabled' = 'true',
             'projection.ano.type' = 'integer',
-            'projection.ano.range' = '2020,2035',
+            'projection.ano.range' = '2013,2035',
             'projection.mes.type' = 'integer',
             'projection.mes.range' = '1,12',
             'projection.mes.digits' = '2',
@@ -195,7 +195,7 @@
         tblproperties (
             'projection.enabled' = 'true',
             'projection.ano.type' = 'integer',
-            'projection.ano.range' = '2020,2035',
+            'projection.ano.range' = '2013,2035',
             'projection.mes.type' = 'integer',
             'projection.mes.range' = '1,12',
             'projection.mes.digits' = '2',
@@ -233,7 +233,7 @@
         tblproperties (
             'projection.enabled' = 'true',
             'projection.ano.type' = 'integer',
-            'projection.ano.range' = '2020,2035',
+            'projection.ano.range' = '2013,2035',
             'projection.mes.type' = 'integer',
             'projection.mes.range' = '1,12',
             'projection.mes.digits' = '2',
@@ -342,7 +342,7 @@
         tblproperties (
             'projection.enabled' = 'true',
             'projection.ano.type' = 'integer',
-            'projection.ano.range' = '2020,2035',
+            'projection.ano.range' = '2013,2035',
             'projection.mes.type' = 'integer',
             'projection.mes.range' = '1,12',
             'projection.mes.digits' = '2',
