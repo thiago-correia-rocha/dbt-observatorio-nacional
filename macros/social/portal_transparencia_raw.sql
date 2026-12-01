@@ -313,7 +313,7 @@
     )
     {% endcall %}
     {% call statement('repair_raw_pt_seguro_defeso') %}
-    msck repair table social.raw_pt_seguro_defeso;
+        msck repair table social.raw_pt_seguro_defeso;
     {% endcall %}
 
 
@@ -394,4 +394,6 @@
     {% call statement('repair_raw_pt_pe_de_meia') %}
         msck repair table social.raw_pt_pe_de_meia;
     {% endcall %}
+
+
 {% endmacro %}
