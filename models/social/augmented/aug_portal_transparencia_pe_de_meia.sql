@@ -24,7 +24,7 @@ main as (
     left join {{ ref('dim_md_geo') }} geo
         on stg.cod_ibge = geo.cod_ibge
         and stg.nivel = geo.nivel
-    left join {{ ref('stg_ibge_pop') }} pop
+    left join {{ ref('stg_ibge_pop_censo') }} pop
         on stg.cod_ibge = pop.cod_ibge
         and stg.nivel = pop.nivel
         and pop.faixa_etaria = 'Total'

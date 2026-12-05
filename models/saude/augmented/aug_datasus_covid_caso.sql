@@ -40,7 +40,7 @@ select
     caso.covid_novo_obit,
     caso.ultima_data
 from caso
-left join {{ ref('stg_ibge_pop') }} pop
+left join {{ ref('stg_ibge_pop_censo') }} pop
 on caso.cod_ibge = pop.cod_ibge
 and pop.faixa_etaria = 'Total'
 left join {{ ref('dim_md_geo') }} geo

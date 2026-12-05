@@ -101,7 +101,7 @@ select
 
     cast(current_timestamp as timestamp) as refresh_dt
 
-from {{ ref('stg_ibge_pop') }} pop
+from {{ ref('stg_ibge_pop_censo') }} pop
 
 left join {{ ref('stg_ibge_pop_fav') }} fav
 on pop.cod_ibge = fav.cod_ibge

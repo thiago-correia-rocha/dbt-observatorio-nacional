@@ -51,7 +51,7 @@ select
     sum(area) as area,
     round(sum(pop_total) / sum(area),2) as densidade
 from uf
-inner join {{ ref('stg_ibge_pop') }} pop
+inner join {{ ref('stg_ibge_pop_censo') }} pop
 on uf.cod_ibge = pop.cod_ibge
 and pop.nivel = 'UF'
 and pop.faixa_etaria = 'Total'
@@ -67,7 +67,7 @@ select
     sum(area) as area,
     round(sum(pop_total) / sum(area),2) as densidade
 from uf
-inner join {{ ref('stg_ibge_pop') }} pop
+inner join {{ ref('stg_ibge_pop_censo') }} pop
 on uf.cod_ibge = pop.cod_ibge
 and pop.nivel = 'UF'
 and pop.faixa_etaria = 'Total'
@@ -83,7 +83,7 @@ select
     sum(area) as area,
     round(sum(pop_total) / sum(area),2) as densidade
 from uf
-inner join {{ ref('stg_ibge_pop') }} pop
+inner join {{ ref('stg_ibge_pop_censo') }} pop
 on uf.cod_ibge = pop.cod_ibge
 and pop.nivel = 'UF'
 and pop.faixa_etaria = 'Total'
@@ -99,7 +99,7 @@ select
     sum(area) as area,
     round(sum(pop_total) / sum(area),2) as densidade
 from uf
-inner join {{ ref('stg_ibge_pop') }} pop
+inner join {{ ref('stg_ibge_pop_censo') }} pop
 on uf.cod_ibge = pop.cod_ibge
 and pop.nivel = 'UF'
 and pop.faixa_etaria = 'Total'
@@ -115,7 +115,7 @@ select
     sum(area) as area,
     round(sum(pop_total) / sum(area),2) as densidade
 from uf
-inner join {{ ref('stg_ibge_pop') }} pop
+inner join {{ ref('stg_ibge_pop_censo') }} pop
 on uf.cod_ibge = pop.cod_ibge
 and pop.nivel = 'UF'
 and pop.faixa_etaria = 'Total'

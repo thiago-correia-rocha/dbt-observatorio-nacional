@@ -21,7 +21,7 @@ select
      Recuperadosnovos ,
      emAcompanhamentoNovos
 from {{ ref('stg_datasus_covid_caso_tl') }} tl
-left join {{ ref('stg_ibge_pop') }} pop
+left join {{ ref('stg_ibge_pop_censo') }} pop
 on tl.cod_ibge = pop.cod_ibge
 and pop.faixa_etaria = 'Total'
 )

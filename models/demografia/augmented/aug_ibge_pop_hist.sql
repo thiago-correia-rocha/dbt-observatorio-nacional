@@ -1,0 +1,46 @@
+{{
+    config(
+        tags = ['ibge','população','linha do tempo'],
+        s3_data_dir = bucket() ~ '/augmented/demografia/ibge/parquet/'
+    )
+}}
+
+with
+hist as (
+    select
+        loc.cod_ibge,
+        loc.nivel,
+        loc.descricao,
+        pop.ano,
+        pop.pop_total
+    from {{ ref('stg_ibge_pop_hist') }} pop
+
+    left join {{ ref('dim_md_geo') }} loc
+    on  pop.descricao = loc.descricao
+    and pop.nivel = loc.nivel
+),
+
+censo as (
+    select
+        loc.cod_ibge,
+        loc.nivel,
+        loc.descricao,
+        '2022' as ano,
+        pop.pop_total
+    from {{ ref('stg_ibge_pop_censo') }} pop
+
+    left join {{ ref('dim_md_geo') }} loc
+    on  pop.cod_ibge = loc.cod_ibge
+    and pop.nivel = loc.nivel
+    and pop.faixa_etaria = 'Total'
+),
+
+final as (
+    select * from hist union all
+    select * from censo
+)
+
+select
+    *,
+    cast(current_timestamp as timestamp) as refresh_dt
+from final

@@ -711,4 +711,75 @@
         location '{{ bucket() }}/raw/demografia/ibge/raw_ibge_pop_cor/'
     {% endcall %}
 
+    {% call statement() %}
+        create external table if not exists demografia.raw_ibge_pop_hist_mun (
+            Municipio_c_UF string,
+            UF string,
+            Municipio string,
+            `1970` string,
+            `1980` string,
+            `1991` string,
+            `2000` string,
+            `2010` string
+        )
+        stored as parquet
+        location '{{ bucket() }}/raw/demografia/ibge/raw_ibge_pop_hist_mun/'
+    {% endcall %}
+
+    {% call statement() %}
+        create external table if not exists demografia.raw_ibge_pop_hist_uf (
+            Cep string,
+            Nivel string,
+            Sigla string,
+            `_1872` string,
+            `_1890` string,
+            `_1900` string,
+            `_1920` string,
+            `_1940` string,
+            `_1950` string,
+            `_1960` string,
+            `_1970` string,
+            `_1980` string,
+            `_1991` string,
+            `_2000` string,
+            `_2010` string
+        )
+        stored as parquet
+        location '{{ bucket() }}/raw/demografia/ibge/raw_ibge_pop_hist_uf/'
+    {% endcall %}
+
+    {% call statement() %}
+        create external table if not exists demografia.raw_ibge_pop_hist_mun (
+            Municipio_c_UF string,
+            UF string,
+            Municipio string,
+            `1970` string,
+            `1980` string,
+            `1991` string,
+            `2000` string,
+            `2010` string
+        )
+        stored as parquet
+        location '{{ bucket() }}/raw/demografia/ibge/raw_ibge_pop_hist_mun/'
+    {% endcall %}
+
+    {% call statement() %}
+        create external table if not exists demografia.raw_ibge_pop_atual (
+            `uf` string,
+            `cod. uf` string,
+            `cod. munic` string,
+            `nome do município` string,
+            `população estimada` string
+        )
+        partitioned by (
+            ano string
+        )
+        stored as parquet
+        location '{{ bucket() }}/raw/demografia/ibge/raw_ibge_pop_atual/'
+    {% endcall %}
+
+    {% call statement() %}
+        msck repair table demografia.raw_ibge_pop_atual;
+    {% endcall %}
+
 {% endmacro %}

@@ -19,6 +19,9 @@ sources:
       - name: raw_ibge_hab_rel_fav
       - name: raw_ibge_area
       - name: raw_ibge_pop_cor
+      - name: raw_ibge_pop_hist_mun
+      - name: raw_ibge_pop_hist_uf
+      - name: raw_ibge_pop_atual
 
 models:
 - name: rfn_ibge_alfa
@@ -632,8 +635,8 @@ models:
       description: "Data e hora da execução da transformação do modelo refined."
 
 
-- name: aug_ibge_pop
-  description: "Modelo augmented com indicadores demográficos do IBGE, incluindo população por sexo e faixa etária, alfabetização, população residente em favelas e comunidades urbanas, povos indígenas e população quilombola. Os dados abrangem diferentes níveis geográficos: Brasil, regiões, unidades federativas e municípios."
+- name: aug_ibge_pop_censo
+  description: "Modelo augmented com indicadores demográficos do IBGE do Censo de 2022, incluindo população por sexo e faixa etária, alfabetização, população residente em favelas e comunidades urbanas, povos indígenas e população quilombola. Os dados abrangem diferentes níveis geográficos: Brasil, regiões, unidades federativas e municípios."
   columns:
     - name: cod_ibge
       description: "Código geográfico do IBGE que identifica o território analisado."
