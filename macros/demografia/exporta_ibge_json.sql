@@ -92,7 +92,7 @@
        %}
     {% endif %}
 
-    {% if export in ['habitacao-geral','area-geral'] %}
+    {% if export in ['habitacao-geral','area-geral','tl-geral'] %}
        {% set  campos = '*' %}
     {% endif %}
 

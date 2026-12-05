@@ -1,7 +1,8 @@
 {{
     config(
         tags = ['ibge','população','linha do tempo'],
-        s3_data_dir = bucket() ~ '/augmented/demografia/ibge/parquet/'
+        s3_data_dir = bucket() ~ '/augmented/demografia/ibge/parquet/',
+        post_hook =  ["{{ exporta_ibge_json(this,'tl-geral',\"1=1\",'augmented') }}"]
     )
 }}
 

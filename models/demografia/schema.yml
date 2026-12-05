@@ -635,7 +635,7 @@ models:
       description: "Data e hora da execução da transformação do modelo refined."
 
 
-- name: aug_ibge_pop_censo
+- name: aug_ibge_pop
   description: "Modelo augmented com indicadores demográficos do IBGE do Censo de 2022, incluindo população por sexo e faixa etária, alfabetização, população residente em favelas e comunidades urbanas, povos indígenas e população quilombola. Os dados abrangem diferentes níveis geográficos: Brasil, regiões, unidades federativas e municípios."
   columns:
     - name: cod_ibge
