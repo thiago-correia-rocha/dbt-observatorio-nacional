@@ -35,9 +35,24 @@ censo as (
     and pop.faixa_etaria = 'Total'
 ),
 
+atual as (
+    select
+        loc.cod_ibge,
+        loc.nivel,
+        loc.descricao,
+        pop.ano,
+        pop.pop_total
+    from {{ ref('stg_ibge_pop_atual') }} pop
+
+    left join {{ ref('dim_md_geo') }} loc
+    on  pop.cod_ibge = loc.cod_ibge
+    and pop.nivel = loc.nivel
+),
+
 final as (
     select * from hist union all
-    select * from censo
+    select * from censo union all
+    select * from atual
 )
 
 select
