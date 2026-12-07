@@ -375,8 +375,35 @@ from ranking
 left join perct_pop perct
 on ranking.cod_ibge = perct.cod_ibge
 and ranking.faixa_etaria = perct.faixa_etaria
+),
+
+-- Grupos etários para os indicadores da pirâmide
+-- Cada território terá valores apenas na linha faixa_etaria = 'Total'
+grupos_etarios as (
+    select
+        cod_ibge,
+        nivel,
+        sum(case when try_cast(split_part(faixa_etaria, '-', 1) as integer) between 0 and 14 then pop_total else 0 end) as pop_criancas,
+        sum(case when try_cast(split_part(faixa_etaria, '-', 1) as integer) between 15 and 29 then pop_total else 0 end) as pop_jovens,
+        sum(case when try_cast(split_part(faixa_etaria, '-', 1) as integer) between 30 and 64 then pop_total else 0 end) as pop_adultos,
+        sum(case when try_cast(split_part(faixa_etaria, '-', 1) as integer) >= 65 then pop_total else 0 end) as pop_idosos
+    from final
+    where faixa_etaria <> 'Total'
+    group by cod_ibge, nivel
 )
+
 select
-    *,
+    f.*,
+    case when f.faixa_etaria = 'Total' then g.pop_criancas end as pop_criancas,
+    case when f.faixa_etaria = 'Total' then round(cast(g.pop_criancas as double) / nullif(f.pop_total, 0), 4) end as pop_criancas_perct,
+    case when f.faixa_etaria = 'Total' then g.pop_jovens end as pop_jovens,
+    case when f.faixa_etaria = 'Total' then round(cast(g.pop_jovens as double) / nullif(f.pop_total, 0), 4) end as pop_jovens_perct,
+    case when f.faixa_etaria = 'Total' then g.pop_adultos end as pop_adultos,
+    case when f.faixa_etaria = 'Total' then round(cast(g.pop_adultos as double) / nullif(f.pop_total, 0), 4) end as pop_adultos_perct,
+    case when f.faixa_etaria = 'Total' then g.pop_idosos end as pop_idosos,
+    case when f.faixa_etaria = 'Total' then round(cast(g.pop_idosos as double) / nullif(f.pop_total, 0), 4) end as pop_idosos_perct,
     cast(current_timestamp as timestamp) as refresh_dt
-from final
+from final f
+left join grupos_etarios g
+    on f.cod_ibge = g.cod_ibge
+    and f.nivel = g.nivel

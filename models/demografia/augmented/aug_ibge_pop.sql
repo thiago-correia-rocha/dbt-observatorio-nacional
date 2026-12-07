@@ -28,6 +28,16 @@ select
     pop.ranking_estadual as pop_ranking_estadual,
     pop.pop_perct as pop_perct,
 
+    --Grupos etários (apenas faixa_etaria = 'Total', calculados na STG)
+    pop.pop_criancas,
+    pop.pop_criancas_perct,
+    pop.pop_jovens,
+    pop.pop_jovens_perct,
+    pop.pop_adultos,
+    pop.pop_adultos_perct,
+    pop.pop_idosos,
+    pop.pop_idosos_perct,
+
     case
         when pop.pop_total != 0
         then round(cast(pop.pop_total  as double) / cast(hab.col_total as double),2)
@@ -66,8 +76,8 @@ select
     end as fav_pop_per_dom,
 
     --Povos Originários
-	ind_total,
-	ind_em_terras_total,
+    ind_total,
+    ind_em_terras_total,
     ind_em_terras_total_perct,
     ind_fora_terras_total,
     ind_fora_terras_total_perct,
