@@ -5,7 +5,8 @@
         post_hook =  ["{{ exporta_ibge_json(this,'populacao-religiao',\"faixa_etaria = 'Total'\", 'augmented') }}",
                       "{{ exporta_ibge_json(this,'populacao-povos-originarios',\"faixa_etaria = 'Total'\",'augmented') }}",
                       "{{ exporta_ibge_json(this,'populacao-cor',\"faixa_etaria = 'Total'\",'augmented') }}",
-                      "{{ exporta_ibge_json(this,'populacao-geral',\"1=1\",'augmented') }}"
+                      "{{ exporta_ibge_json(this,'populacao-geral',\"1=1\",'augmented') }}",
+                      "{{ exporta_ibge_json(this,'populacao-favelas',\"1=1\",'augmented') }}"
                      ]
     )
 }}
