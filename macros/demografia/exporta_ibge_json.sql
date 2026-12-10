@@ -79,22 +79,13 @@
                   'homens_pop',
                   'homens_pop_perct',
                   'pop_criancas',
-                  'pop_criancas_perct',
                   'pop_jovens',
-                  'pop_jovens_perct',
                   'pop_adultos',
-                  'pop_adultos_perct',
                   'pop_idosos',
-                  'pop_idosos_perct',
                   'pop_ranking_nacional',
                   'pop_ranking_estadual',
                   'pop_per_dom',
-                  'pop_fav_perct',
-                  'mulheres_pop_fav',
-                  'mulheres_pop_fav_perct',
-                  'homens_pop_fav',
-                  'homens_pop_fav_perct',
-                  'fav_pop_per_dom'
+                  'pop_fav_perct'
                   ]
        %}
     {% endif %}
