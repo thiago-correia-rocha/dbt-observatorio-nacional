@@ -1,0 +1,81 @@
+{{ config(
+        tags = ['social','portal da transparência', 'benefícios', 'seguro defeso'],
+        s3_data_dir = bucket() ~ '/staging/social/portal_transparencia/parquet/'
+) }}
+
+with
+-- MU
+municipio_defeso as (
+    select
+        cod_ibge,
+        'MU' nivel,
+        ano,
+        'Seguro Defeso' as beneficio,
+        count(distinct rgp_favorecido) as qtd_favorecido ,
+        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
+        count(distinct cod_ibge) as qtd_municipios
+    from {{ ref('rfn_portal_transparencia_defeso') }}
+    group by 1,2,3
+),
+
+-- BR
+brasil_defeso as (
+    select
+        '76' as cod_ibge,
+        'BR' nivel,
+        ano,
+        'Seguro Defeso' as beneficio,
+        count(distinct rgp_favorecido) as qtd_favorecido ,
+        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
+        count(distinct cod_ibge) as qtd_municipios
+    from {{ ref('rfn_portal_transparencia_defeso') }}
+    group by 1,2,3
+),
+
+-- UF
+uf_defeso as (
+    select
+        substring(cod_ibge, 1, 2) as cod_ibge,
+        'UF' nivel,
+        ano,
+        'Seguro Defeso' as beneficio,
+        count(distinct rgp_favorecido) as qtd_favorecido ,
+        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
+        count(distinct cod_ibge) as qtd_municipios
+    from {{ ref('rfn_portal_transparencia_defeso') }}
+    group by 1,2,3
+),
+
+-- REGIÃO
+regiao_defeso as (
+    select
+        substring(cod_ibge, 1, 1) as cod_ibge,
+        'REGIAO' nivel,
+        ano,
+        'Seguro Defeso' as beneficio,
+        count(distinct rgp_favorecido) as qtd_favorecido ,
+        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
+        count(distinct cod_ibge) as qtd_municipios
+    from {{ ref('rfn_portal_transparencia_defeso') }}
+    group by 1,2,3
+),
+
+
+-- Consolidação dos quatro níveis geográficos
+final as (
+    select * from municipio_defeso
+    union all
+    select * from brasil_defeso
+    union all
+    select * from uf_defeso
+    union all
+    select * from regiao_defeso
+)
+
+
+----
+select
+    *,
+    valor_parcela/qtd_favorecido as valor_medio_parcela,
+    cast(current_timestamp as timestamp) as refresh_dt
+from final

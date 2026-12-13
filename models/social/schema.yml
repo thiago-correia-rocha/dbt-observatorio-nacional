@@ -9,3 +9,7 @@ sources:
       - name: raw_pt_peti
       - name: raw_pt_pe_de_meia
       - name: raw_pt_auxilio_brasil
+      - name: raw_pt_garantia_safra
+      - name: raw_pt_seguro_defeso
+      - name: raw_pt_auxilio_emergencial
+      - name: raw_pt_auxilio_reconstrucao
