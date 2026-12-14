@@ -22,6 +22,8 @@ sources:
       - name: raw_ibge_pop_hist_mun
       - name: raw_ibge_pop_hist_uf
       - name: raw_ibge_pop_atual
+      - name: raw_ibge_pop_quilo_genero
+      - name: raw_ibge_pop_ind_genero
 
 models:
 - name: rfn_ibge_alfa

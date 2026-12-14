@@ -782,4 +782,36 @@
         msck repair table demografia.raw_ibge_pop_atual;
     {% endcall %}
 
+    {% call statement() %}
+        create external table if not exists demografia.raw_ibge_pop_ind_genero (
+            `cod_ibge` string,
+            `faixa_etaria` string,
+            `total` string,
+            `homens` string,
+            `mulheres` string
+        )
+        stored as parquet
+        location '{{ bucket() }}/raw/demografia/ibge/raw_ibge_pop_ind_genero/'
+    {% endcall %}
+
+    {% call statement() %}
+        create external table if not exists demografia.raw_ibge_pop_quilo_genero (
+            `uf` string,
+            `municipio` string,
+            `faixa_etaria` string,
+            `total` string,
+            `homens` string,
+            `mulheres` string,
+            `total_em_terras` string,
+            `homens_em_terras` string,
+            `mulheres_em_terras` string,
+            `total_fora_terras` string,
+            `homens_fora_terras` string,
+            `mulheres_fora_terras` string
+        )
+        stored as parquet
+        location '{{ bucket() }}/raw/demografia/ibge/raw_ibge_pop_quilo_genero/'
+    {% endcall %}
+
+
 {% endmacro %}

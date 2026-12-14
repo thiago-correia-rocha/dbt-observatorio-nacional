@@ -77,7 +77,9 @@ select
     end as fav_pop_per_dom,
 
     --Povos Originários
+    ind_total + quilo_total as pov_total,
     ind_total,
+    round(try_cast(ind_total as double) / cast(pop_total as double),5)   as ind_total_perct,
     ind_em_terras_total,
     ind_em_terras_total_perct,
     ind_fora_terras_total,
@@ -91,6 +93,7 @@ select
     ind_em_terras_mulheres,
     ind_fora_terras_mulheres,
     quilo_total,
+    round(try_cast(quilo_total as double) / cast(pop_total as double),5)   as quilo_total_perct,
     quilo_em_terras,
     quilo_em_terras_perct,
     quilo_fora_terras,
