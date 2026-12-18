@@ -7,6 +7,7 @@ with
 base as (
 
     select
+        cod_ibge,
         trim(uf) as uf,
         trim(municipio) as municipio,
         trim(faixa_etaria) as faixa_etaria,
@@ -30,6 +31,7 @@ base as (
 )
 
 select
+    b.cod_ibge,
     b.uf,
     b.municipio,
     case

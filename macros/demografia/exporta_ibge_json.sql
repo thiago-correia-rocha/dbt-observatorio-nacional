@@ -23,16 +23,16 @@
        %}
     {% endif %}
 
-    {% if export == 'populacao-povos-originarios' %}
+    {% if export == 'populacao-povos-indigena-total' %}
        {% set  campos = [
                   'cod_ibge',
                   'nivel',
                   'descricao',
                   'faixa_etaria',
                   'pov_total',
-	              'ind_total',
-	              'ind_total_perct',
-	              'ind_em_terras_total',
+                  'ind_total',
+                  'ind_total_perct',
+                  'ind_em_terras_total',
                   'ind_em_terras_total_perct',
                   'ind_fora_terras_total',
                   'ind_fora_terras_total_perct',
@@ -44,13 +44,67 @@
                   'ind_mulheres_perct',
                   'ind_em_terras_mulheres',
                   'ind_fora_terras_mulheres',
-                  'quilo_total',
-	              'quilo_total_perct',
-                  'quilo_em_terras',
-                  'quilo_em_terras_perct',
-                  'quilo_fora_terras',
-                  'quilo_fora_terras_perct'
+                  'ind_ranking_nacional',
+                  'ind_ranking_estadual'
                   ]
+       %}
+    {% endif %}
+
+    {% if export == 'populacao-povos-indigena' %}
+       {% set  campos = [
+                  'cod_ibge',
+                  'nivel',
+                  'descricao',
+                  'faixa_etaria',
+                  'ind_total',
+                  'ind_total_perct',
+                  'ind_homens',
+                  'ind_homens_perct',
+                  'ind_mulheres',
+                  'ind_mulheres_perct'
+                  ]
+       %}
+    {% endif %}
+
+    {% if export == 'populacao-povos-quilombola-total' %}
+       {% set  campos = [
+            'cod_ibge',
+            'nivel',
+            'descricao',
+            'faixa_etaria',
+            'quilo_total',
+            'quilo_total_perct',
+            'quilo_em_terras',
+            'quilo_em_terras_perct',
+            'quilo_fora_terras',
+            'quilo_fora_terras_perct',
+            'quilo_homens',
+            'quilo_homens_perct',
+            'quilo_em_terras_homens',
+            'quilo_fora_terras_homens',
+            'quilo_mulheres',
+            'quilo_mulheres_perct',
+            'quilo_em_terras_mulheres',
+            'quilo_fora_terras_mulheres',
+            'quilo_ranking_nacional',
+            'quilo_ranking_estadual'
+         ]
+       %}
+    {% endif %}
+
+    {% if export == 'populacao-povos-quilombola' %}
+       {% set  campos = [
+            'cod_ibge',
+            'nivel',
+            'descricao',
+            'faixa_etaria',
+            'quilo_total',
+            'quilo_total_perct',
+            'quilo_homens',
+            'quilo_homens_perct',
+            'quilo_mulheres',
+            'quilo_mulheres_perct'
+         ]
        %}
     {% endif %}
 
@@ -69,7 +123,7 @@
        %}
     {% endif %}
 
-    {% if export == 'populacao-geral' %}
+    {% if export == 'populacao-geral-total'  %}
        {% set  campos = [
                   'cod_ibge',
                   'nivel',
@@ -89,6 +143,22 @@
                   'pop_ranking_estadual',
                   'pop_per_dom',
                   'pop_fav_perct'
+                  ]
+       %}
+    {% endif %}
+
+    {% if export == 'populacao-geral'  %}
+       {% set  campos = [
+                  'cod_ibge',
+                  'nivel',
+                  'descricao',
+                  'faixa_etaria',
+                  'pop_total',
+                  'pop_perct',
+                  'mulheres_pop',
+                  'mulheres_pop_perct',
+                  'homens_pop',
+                  'homens_pop_perct'
                   ]
        %}
     {% endif %}

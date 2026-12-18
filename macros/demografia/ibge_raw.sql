@@ -796,6 +796,7 @@
 
     {% call statement() %}
         create external table if not exists demografia.raw_ibge_pop_quilo_genero (
+            cod_ibge string,
             `uf` string,
             `municipio` string,
             `faixa_etaria` string,

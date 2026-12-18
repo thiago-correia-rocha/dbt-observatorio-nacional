@@ -3,8 +3,12 @@
         tags = ['ibge','população','alfabetização','cor e raça','favela','faixa etária', 'povo originário','religião'],
         s3_data_dir = bucket() ~ '/augmented/demografia/ibge/parquet/',
         post_hook =  ["{{ exporta_ibge_json(this,'populacao-religiao',\"faixa_etaria = 'Total'\", 'augmented') }}",
-                      "{{ exporta_ibge_json(this,'populacao-povos-originarios',\"faixa_etaria = 'Total'\",'augmented') }}",
                       "{{ exporta_ibge_json(this,'populacao-cor',\"faixa_etaria = 'Total'\",'augmented') }}",
+                      "{{ exporta_ibge_json(this,'populacao-povos-indigena',\"1=1\",'augmented') }}",
+                      "{{ exporta_ibge_json(this,'populacao-povos-indigena-total',\"faixa_etaria = 'Total'\",'augmented') }}",
+                      "{{ exporta_ibge_json(this,'populacao-povos-quilombola',\"1=1\",'augmented') }}",
+                      "{{ exporta_ibge_json(this,'populacao-povos-quilombola-total',\"faixa_etaria = 'Total'\",'augmented') }}",
+                      "{{ exporta_ibge_json(this,'populacao-geral-total',\"faixa_etaria = 'Total'\",'augmented') }}",
                       "{{ exporta_ibge_json(this,'populacao-geral',\"1=1\",'augmented') }}",
                       "{{ exporta_ibge_json(this,'populacao-favelas',\"1=1\",'augmented') }}"
                      ]
@@ -76,10 +80,12 @@ select
         else 0
     end as fav_pop_per_dom,
 
-    --Povos Originários
+-- Povos Originários
     ind_total + quilo_total as pov_total,
+
+    -- Indígenas
     ind_total,
-    round(try_cast(ind_total as double) / cast(pop_total as double),5)   as ind_total_perct,
+    round(try_cast(ind_total as double)/ nullif(cast(pop_total as double), 0), 5) as ind_total_perct,
     ind_em_terras_total,
     ind_em_terras_total_perct,
     ind_fora_terras_total,
@@ -92,12 +98,26 @@ select
     ind_mulheres_perct,
     ind_em_terras_mulheres,
     ind_fora_terras_mulheres,
+    pov.ind_ranking_nacional,
+    pov.ind_ranking_estadual,
+
+    -- Quilombolas
     quilo_total,
-    round(try_cast(quilo_total as double) / cast(pop_total as double),5)   as quilo_total_perct,
+    round(try_cast(quilo_total as double)/ nullif(cast(pop_total as double), 0), 5) as quilo_total_perct,
     quilo_em_terras,
     quilo_em_terras_perct,
     quilo_fora_terras,
     quilo_fora_terras_perct,
+    quilo_homens,
+    quilo_homens_perct,
+    quilo_em_terras_homens,
+    quilo_fora_terras_homens,
+    quilo_mulheres,
+    quilo_mulheres_perct,
+    quilo_em_terras_mulheres,
+    quilo_fora_terras_mulheres,
+    pov.quilo_ranking_nacional,
+    pov.quilo_ranking_estadual,
 
     --Religiões
     rel.total as rel_total,
@@ -144,7 +164,7 @@ and pop.faixa_etaria = 'Total'
 left join {{ ref('stg_ibge_pop_pov') }} pov
 on pop.cod_ibge = pov.cod_ibge
 and pop.nivel = pov.nivel
-and pop.faixa_etaria = 'Total'
+and pop.faixa_etaria = pov.faixa_etaria
 
 left join {{ ref('stg_ibge_pop_rel') }} rel
 on pop.cod_ibge = rel.cod_ibge
