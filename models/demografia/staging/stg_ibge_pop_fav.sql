@@ -192,8 +192,8 @@ percts as (
     select
         fav.*,
         round(cast(fav.pop_fav as double) / cast(pop.pop_total as double),5) as pop_fav_perct,
-        round(cast(fav.mulheres_pop_fav as double) / cast(pop.pop_total as double),4) as mulheres_pop_fav_perct,
-        round(cast(fav.homens_pop_fav as double) / cast(pop.pop_total as double),4) as homens_pop_fav_perct
+        round(cast(fav.mulheres_pop_fav as double) / cast(fav.pop_fav as double),4) as mulheres_pop_fav_perct,
+        round(cast(fav.homens_pop_fav as double) / cast(fav.pop_fav as double),4) as homens_pop_fav_perct
     from cte_union fav
     left join {{ ref('stg_ibge_pop_censo') }} pop
     on pop.cod_ibge = fav.cod_ibge
