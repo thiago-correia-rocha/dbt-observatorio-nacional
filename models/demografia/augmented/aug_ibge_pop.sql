@@ -81,8 +81,8 @@ select
         else 0
     end as fav_pop_per_dom,
     hab_fav.domicilios_fav,
-    fav.fav_ranking_estadual,
-    fav.fav_ranking_nacional,
+    fav.ranking_estadual as fav_ranking_estadual,
+    fav.ranking_nacional as fav_ranking_nacional,
 
 -- Povos Originários
     ind_total + quilo_total as pov_total,
