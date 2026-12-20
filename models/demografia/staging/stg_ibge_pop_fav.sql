@@ -188,18 +188,30 @@ cte_union as (
     select * from brasil union all
     select * from favela
 ),
+percts as (
+    select
+        fav.*,
+        round(cast(fav.pop_fav as double) / cast(pop.pop_total as double),5) as pop_fav_perct,
+        round(cast(fav.mulheres_pop_fav as double) / cast(pop.pop_total as double),4) as mulheres_pop_fav_perct,
+        round(cast(fav.homens_pop_fav as double) / cast(pop.pop_total as double),4) as homens_pop_fav_perct
+    from cte_union fav
+    left join {{ ref('stg_ibge_pop_censo') }} pop
+    on pop.cod_ibge = fav.cod_ibge
+    and pop.nivel = fav.nivel
+    and pop.faixa_etaria = fav.faixa_etaria
+),
 ranking_geral as (
     select
         *,
-        dense_rank() over (partition by nivel, faixa_etaria order by pop_fav desc) as ranking_nacional
-    from cte_union
+        dense_rank() over (partition by nivel, faixa_etaria order by pop_fav_perct desc) as ranking_nacional
+    from percts
 ),
 ranking_municipios as (
     select
         *,
-        dense_rank() over (partition by substring(cod_ibge, 1, 2), faixa_etaria order by pop_fav desc) as ranking_estadual,
+        dense_rank() over (partition by substring(cod_ibge, 1, 2), faixa_etaria order by pop_fav_perct desc) as ranking_estadual,
         cast(null as bigint) as ranking_nacional
-    from cte_union
+    from percts
     where nivel = 'MU'
 ),
 ranking as (

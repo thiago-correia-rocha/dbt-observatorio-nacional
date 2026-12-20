@@ -70,9 +70,9 @@ select
 
     --Favela
     fav.pop_fav,
-    round(cast(pop_fav as double) / cast(pop_total as double),5) as pop_fav_perct,
+    fav.pop_fav_perct,
     fav.mulheres_pop_fav,
-    round(cast(mulheres_pop_fav as double) / cast(pop_total as double),4) as mulheres_pop_fav_perct,
+    fav.mulheres_pop_fav_perct,
     fav.homens_pop_fav,
     round(cast(homens_pop_fav as double) / cast(pop_total as double),4) as homens_pop_fav_perct,
     case
@@ -81,8 +81,8 @@ select
         else 0
     end as fav_pop_per_dom,
     hab_fav.domicilios_fav,
-    fav.ranking_estadual,
-    fav.ranking_nacional,
+    fav.fav_ranking_estadual,
+    fav.fav_ranking_nacional,
 
 -- Povos Originários
     ind_total + quilo_total as pov_total,

@@ -177,8 +177,8 @@
                   'homens_pop_fav_perct',
                   'fav_pop_per_dom',
                   'domicilios_fav',
-                  'ranking_estadual',
-                  'ranking_nacional'
+                  'fav_ranking_estadual',
+                  'fav_ranking_nacional'
                   ]
        %}
     {% endif %}
