@@ -163,12 +163,16 @@
        %}
     {% endif %}
 
-    {% if export in ['populacao-favelas', 'populacao-favelas-total'] %}
+    {% if export == 'populacao-favelas-total' %}
        {% set  campos = [
                   'cod_ibge',
                   'nivel',
                   'descricao',
                   'faixa_etaria',
+                  'pop_fav_criancas_perct',
+                  'pop_fav_jovens_perct',
+                  'pop_fav_adultos_perct',
+                  'pop_fav_idosos_perct',
                   'pop_fav',
                   'pop_fav_perct',
                   'mulheres_pop_fav',
@@ -179,6 +183,22 @@
                   'domicilios_fav',
                   'fav_ranking_estadual',
                   'fav_ranking_nacional'
+                  ]
+       %}
+    {% endif %}
+
+    {% if export == 'populacao-favelas' %}
+       {% set  campos = [
+                  'cod_ibge',
+                  'nivel',
+                  'descricao',
+                  'faixa_etaria',
+                  'pop_fav',
+                  'pop_fav_perct',
+                  'mulheres_pop_fav',
+                  'mulheres_pop_fav_perct',
+                  'homens_pop_fav',
+                  'homens_pop_fav_perct'
                   ]
        %}
     {% endif %}

@@ -192,8 +192,8 @@ percts as (
     select
         fav.*,
         round(cast(fav.pop_fav as double) / cast(pop.pop_total as double),5) as pop_fav_perct,
-        round(cast(fav.mulheres_pop_fav as double) / cast(fav.pop_fav as double),4) as mulheres_pop_fav_perct,
-        round(cast(fav.homens_pop_fav as double) / cast(fav.pop_fav as double),4) as homens_pop_fav_perct
+        round(cast(fav.mulheres_pop_fav as double) / cast(pop.mulheres_pop as double),4) as mulheres_pop_fav_perct,
+        round(cast(fav.homens_pop_fav as double) / cast(pop.homens_pop as double),4) as homens_pop_fav_perct
     from cte_union fav
     left join {{ ref('stg_ibge_pop_censo') }} pop
     on pop.cod_ibge = fav.cod_ibge
@@ -223,9 +223,37 @@ ranking as (
         on r.cod_ibge = m.cod_ibge
        and r.faixa_etaria = m.faixa_etaria
        and r.nivel = 'MU'
+),
+grupos_etarios as (
+    select
+        cod_ibge,
+        nivel,
+        sum(case when try_cast(split_part(faixa_etaria, '-', 1) as integer) between 0 and 14 then  pop_fav else 0 end) as pop_criancas,
+        sum(case when try_cast(split_part(faixa_etaria, '-', 1) as integer) between 15 and 29 then pop_fav else 0 end) as pop_jovens,
+        sum(case when try_cast(split_part(faixa_etaria, '-', 1) as integer) between 30 and 64 then pop_fav else 0 end) as pop_adultos,
+        sum(case when try_cast(split_part(faixa_etaria, '-', 1) as integer) >= 65 then pop_fav else 0 end) as pop_idosos
+    from ranking
+    where faixa_etaria <> 'Total'
+    group by cod_ibge, nivel
+),
+final as (
+    select
+        f.*,
+        case when f.faixa_etaria = 'Total' then g.pop_criancas end as pop_fav_criancas,
+        case when f.faixa_etaria = 'Total' then round(cast(g.pop_criancas as double) / nullif(f.pop_fav, 0), 4) end as pop_fav_criancas_perct,
+        case when f.faixa_etaria = 'Total' then g.pop_jovens end as pop_jovens,
+        case when f.faixa_etaria = 'Total' then round(cast(g.pop_jovens as double) / nullif(f.pop_fav, 0), 4) end as pop_fav_jovens_perct,
+        case when f.faixa_etaria = 'Total' then g.pop_adultos end as pop_adultos,
+        case when f.faixa_etaria = 'Total' then round(cast(g.pop_adultos as double) / nullif(f.pop_fav, 0), 4) end as pop_fav_adultos_perct,
+        case when f.faixa_etaria = 'Total' then g.pop_idosos end as pop_idosos,
+        case when f.faixa_etaria = 'Total' then round(cast(g.pop_idosos as double) / nullif(f.pop_fav, 0), 4) end as pop_fav_idosos_perct
+    from ranking f
+    left join grupos_etarios g
+        on f.cod_ibge = g.cod_ibge
+        and f.nivel = g.nivel
 )
 select
     *,
     cast(current_timestamp as timestamp) as refresh_dt
-from ranking
+from final
 

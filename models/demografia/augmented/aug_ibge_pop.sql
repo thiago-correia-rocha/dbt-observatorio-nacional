@@ -70,6 +70,12 @@ select
 
     --Favela
     fav.pop_fav,
+
+    fav.pop_fav_criancas_perct,
+    fav.pop_fav_jovens_perct,
+    fav.pop_fav_adultos_perct,
+    fav.pop_fav_idosos_perct,
+
     fav.pop_fav_perct,
     fav.mulheres_pop_fav,
     fav.mulheres_pop_fav_perct,
