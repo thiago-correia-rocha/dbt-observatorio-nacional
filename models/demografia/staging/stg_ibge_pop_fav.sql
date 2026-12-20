@@ -241,11 +241,11 @@ final as (
         f.*,
         case when f.faixa_etaria = 'Total' then g.pop_criancas end as pop_fav_criancas,
         case when f.faixa_etaria = 'Total' then round(cast(g.pop_criancas as double) / nullif(f.pop_fav, 0), 4) end as pop_fav_criancas_perct,
-        case when f.faixa_etaria = 'Total' then g.pop_jovens end as pop_jovens,
+        case when f.faixa_etaria = 'Total' then g.pop_jovens end as pop_fav_jovens,
         case when f.faixa_etaria = 'Total' then round(cast(g.pop_jovens as double) / nullif(f.pop_fav, 0), 4) end as pop_fav_jovens_perct,
-        case when f.faixa_etaria = 'Total' then g.pop_adultos end as pop_adultos,
+        case when f.faixa_etaria = 'Total' then g.pop_adultos end as pop_fav_adultos,
         case when f.faixa_etaria = 'Total' then round(cast(g.pop_adultos as double) / nullif(f.pop_fav, 0), 4) end as pop_fav_adultos_perct,
-        case when f.faixa_etaria = 'Total' then g.pop_idosos end as pop_idosos,
+        case when f.faixa_etaria = 'Total' then g.pop_idosos end as pop_fav_idosos,
         case when f.faixa_etaria = 'Total' then round(cast(g.pop_idosos as double) / nullif(f.pop_fav, 0), 4) end as pop_fav_idosos_perct
     from ranking f
     left join grupos_etarios g

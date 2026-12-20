@@ -71,9 +71,13 @@ select
     --Favela
     fav.pop_fav,
 
+    fav.pop_fav_criancas,
     fav.pop_fav_criancas_perct,
+    fav.pop_fav_jovens,
     fav.pop_fav_jovens_perct,
+    fav.pop_fav_adultos,
     fav.pop_fav_adultos_perct,
+    fav.pop_fav_idosos,
     fav.pop_fav_idosos_perct,
 
     fav.pop_fav_perct,
