@@ -181,10 +181,39 @@ select
     sum(fav.homens_pop_fav) as homens_pop_fav
 from favela fav
 group by 3
+),
+cte_union as (
+    select * from uf union all
+    select * from regiao union all
+    select * from brasil union all
+    select * from favela
+),
+ranking_geral as (
+    select
+        *,
+        dense_rank() over (partition by nivel, faixa_etaria order by pop_fav desc) as ranking_nacional
+    from cte_union
+),
+ranking_municipios as (
+    select
+        *,
+        dense_rank() over (partition by substring(cod_ibge, 1, 2), faixa_etaria order by pop_fav desc) as ranking_estadual,
+        cast(null as bigint) as ranking_nacional
+    from cte_union
+    where nivel = 'MU'
+),
+ranking as (
+    select
+        r.*,
+        m.ranking_estadual
+    from ranking_geral r
+    left join ranking_municipios m
+        on r.cod_ibge = m.cod_ibge
+       and r.faixa_etaria = m.faixa_etaria
+       and r.nivel = 'MU'
 )
-
-select * from uf union all
-select * from regiao union all
-select * from brasil union all
-select * from favela
+select
+    *,
+    cast(current_timestamp as timestamp) as refresh_dt
+from ranking
 

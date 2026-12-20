@@ -10,6 +10,7 @@
                       "{{ exporta_ibge_json(this,'populacao-povos-quilombola-total',\"faixa_etaria = 'Total'\",'augmented') }}",
                       "{{ exporta_ibge_json(this,'populacao-geral-total',\"faixa_etaria = 'Total'\",'augmented') }}",
                       "{{ exporta_ibge_json(this,'populacao-geral',\"1=1\",'augmented') }}",
+                      "{{ exporta_ibge_json(this,'populacao-favelas-total',\"faixa_etaria = 'Total'\",'augmented') }}",
                       "{{ exporta_ibge_json(this,'populacao-favelas',\"1=1\",'augmented') }}"
                      ]
     )
@@ -79,6 +80,9 @@ select
         then round(cast(fav.pop_fav  as double) / cast(hab_fav.domicilios_fav as double),2)
         else 0
     end as fav_pop_per_dom,
+    hab_fav.domicilios_fav,
+    fav.ranking_estadual,
+    fav.ranking_nacional,
 
 -- Povos Originários
     ind_total + quilo_total as pov_total,

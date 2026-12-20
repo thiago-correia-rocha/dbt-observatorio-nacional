@@ -163,7 +163,7 @@
        %}
     {% endif %}
 
-    {% if export == 'populacao-favelas' %}
+    {% if export in ['populacao-favelas', 'populacao-favelas-total'] %}
        {% set  campos = [
                   'cod_ibge',
                   'nivel',
@@ -175,7 +175,10 @@
                   'mulheres_pop_fav_perct',
                   'homens_pop_fav',
                   'homens_pop_fav_perct',
-                  'fav_pop_per_dom'
+                  'fav_pop_per_dom',
+                  'domicilios_fav',
+                  'ranking_estadual',
+                  'ranking_nacional'
                   ]
        %}
     {% endif %}
