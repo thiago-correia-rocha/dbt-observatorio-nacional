@@ -284,7 +284,7 @@
         drop table if exists social.raw_pt_seguro_defeso;
     {% endcall %}
 
-    {% call statement('create_raw_pt_seguro_defeso') %}
+    {% call statement('raw_pt_seguro_defeso') %}
     create external table if not exists social.raw_pt_seguro_defeso (
         mes_referencia string,
         uf string,
