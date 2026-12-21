@@ -71,14 +71,19 @@ select
     --Favela
     fav.pop_fav,
 
+    --Grupos etários (apenas faixa_etaria = 'Total', calculados na STG)
     fav.pop_fav_criancas,
     fav.pop_fav_criancas_perct,
+    round(cast(fav.pop_fav_criancas as double) / cast(pop.pop_criancas as double),4) as pop_fav_criancas_perct_total,
     fav.pop_fav_jovens,
     fav.pop_fav_jovens_perct,
+    round(cast(fav.pop_fav_jovens as double) / cast(pop.pop_jovens as double),4) as pop_fav_jovens_perct_total,
     fav.pop_fav_adultos,
     fav.pop_fav_adultos_perct,
+    round(cast(fav.pop_fav_adultos as double) / cast(pop.pop_adultos as double),4) as pop_fav_adultos_perct_total,
     fav.pop_fav_idosos,
     fav.pop_fav_idosos_perct,
+    round(cast(fav.pop_fav_idosos as double) / cast(pop.pop_idosos as double),4) as pop_fav_idosos_perct_total,
 
     fav.pop_fav_perct,
     fav.mulheres_pop_fav,

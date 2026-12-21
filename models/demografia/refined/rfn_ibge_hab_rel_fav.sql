@@ -1,7 +1,8 @@
 {{
     config(
         tags=['ibge', 'demografia', 'habitação','favela'],
-        s3_data_dir = bucket() ~ '/refined/demografia/ibge/parquet/'
+        s3_data_dir = bucket() ~ '/refined/demografia/ibge/parquet/',
+        post_hook = ["{{ exporta_ibge_json(this,'favela-comunidades',\"1=1\",'refined') }}"]
     )
 }}
 
