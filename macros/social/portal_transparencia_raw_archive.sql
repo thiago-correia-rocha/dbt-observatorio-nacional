@@ -38,9 +38,7 @@
         )
     {% endcall %}
 
-    {% call statement('repair_raw_pt_auxilio_brasil') %}
-        msck repair table social.raw_pt_auxilio_brasil;
-    {% endcall %}
+
 
 
     {% call statement('drop_raw_pt_auxilio_emergencial') %}
@@ -81,9 +79,6 @@
         )
     {% endcall %}
 
-    {% call statement('repair_raw_pt_auxilio_emergencial') %}
-        msck repair table social.raw_pt_auxilio_emergencial;
-    {% endcall %}
 
 
     {% call statement('drop_raw_pt_bpc') %}
@@ -124,10 +119,6 @@
         )
     {% endcall %}
 
-    {% call statement('repair_raw_pt_bpc') %}
-        msck repair table social.raw_pt_bpc;
-    {% endcall %}
-
 
     {% call statement('drop_raw_pt_garantia_safra') %}
         drop table if exists social.raw_pt_garantia_safra;
@@ -158,10 +149,6 @@
             'projection.mes.digits' = '2',
             'storage.location.template' = 's3://observatorio-nacional-archive-fs/raw/social/portal_transparencia/parquet/garantia-safra/ano=${ano}/mes=${mes}/'
         )
-    {% endcall %}
-
-    {% call statement('repair_raw_pt_garantia_safra') %}
-        msck repair table social.raw_pt_garantia_safra;
     {% endcall %}
 
 
@@ -203,10 +190,6 @@
         )
     {% endcall %}
 
-    {% call statement('repair_raw_pt_gas_do_povo') %}
-        msck repair table social.raw_pt_gas_do_povo;
-    {% endcall %}
-
 
     {% call statement('drop_raw_pt_novo_bolsa') %}
         drop table if exists social.raw_pt_novo_bolsa;
@@ -241,9 +224,6 @@
         )
     {% endcall %}
 
-    {% call statement('repair_raw_pt_novo_bolsa') %}
-        msck repair table social.raw_pt_novo_bolsa;
-    {% endcall %}
 
     {% call statement('drop_raw_pt_peti') %}
         drop table if exists social.raw_pt_peti;
@@ -276,9 +256,7 @@
     'storage.location.template' = 's3://observatorio-nacional-archive-fs/raw/social/portal_transparencia/parquet/peti/ano=${ano}/mes=${mes}/'
     )
     {% endcall %}
-    {% call statement('repair_raw_pt_peti') %}
-        msck repair table social.raw_pt_peti;
-    {% endcall %}
+
 
     {% call statement('drop_raw_pt_seguro_defeso') %}
         drop table if exists social.raw_pt_seguro_defeso;
@@ -311,9 +289,6 @@
     'projection.mes.digits' = '2',
     'storage.location.template' = 's3://observatorio-nacional-archive-fs/raw/social/portal_transparencia/parquet/seguro-defeso/ano=${ano}/mes=${mes}/'
     )
-    {% endcall %}
-    {% call statement('repair_raw_pt_seguro_defeso') %}
-        msck repair table social.raw_pt_seguro_defeso;
     {% endcall %}
 
 
@@ -352,10 +327,6 @@
         )
     {% endcall %}
 
-    {% call statement('repair_raw_pt_pe_de_meia') %}
-        msck repair table social.raw_pt_pe_de_meia;
-    {% endcall %}
-
 
     {% call statement('drop_raw_pt_auxilio_reconstrucao') %}
         drop table if exists social.raw_pt_auxilio_reconstrucao;
@@ -387,8 +358,5 @@
         )
     {% endcall %}
 
-    {% call statement('repair_raw_pt_auxilio_reconstrucao') %}
-        msck repair table social.raw_pt_auxilio_reconstrucao;
-    {% endcall %}
 
 {% endmacro %}
