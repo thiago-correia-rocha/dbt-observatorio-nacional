@@ -1,4 +1,4 @@
-{% macro portal_transparencia_raw() %}
+{% macro portal_transparencia_raw_archive() %}
     {% call statement() %}
         create database if not exists social;
     {% endcall %}
