@@ -16,7 +16,7 @@ main as (
         stg.ano,
         geo.descricao,
         stg.qtd_favorecido,
-        round(cast(stg.qtd_favorecido as double)/ nullif(pop.pop_total, 0),4) as pop_favorecido_perct,
+        round(cast(stg.qtd_favorecido as double)/ nullif(pop.pop_total, 0),8) as pop_favorecido_perct,
         stg.valor_parcela,
         stg.valor_medio_parcela,
         stg.qtd_municipios

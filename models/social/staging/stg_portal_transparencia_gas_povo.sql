@@ -4,6 +4,25 @@
 ) }}
 
 with
+
+main as (
+    select
+        *,
+        concat(
+            nullif(trim(cpf_beneficiario), ''),
+            '|',
+            nullif(
+                upper(
+                    regexp_replace(
+                        trim(nome_favorecido), '\s+', ' '
+                    )
+                ),
+                ''
+            )
+        ) as id_favorecido
+    from {{ ref('rfn_portal_transparencia_gas_povo') }}
+),
+
 -- MU
 municipio_gas_povo as (
     select
@@ -11,10 +30,10 @@ municipio_gas_povo as (
         'MU' nivel,
         ano,
         'Gas do Povo' as beneficio,
-        count(distinct cpf_beneficiario) as qtd_favorecido ,
+        count(distinct id_favorecido) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_beneficio), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_gas_povo') }}
+    from main
     group by 1,2,3
 ),
 
@@ -25,10 +44,10 @@ brasil_gas_povo as (
         'BR' nivel,
         ano,
         'Gas do Povo' as beneficio,
-        count(distinct cpf_beneficiario) as qtd_favorecido ,
+        count(distinct id_favorecido) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_beneficio), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_gas_povo') }}
+    from main
     group by 1,2,3
 ),
 
@@ -39,10 +58,10 @@ uf_gas_povo as (
         'UF' nivel,
         ano,
         'Gas do Povo' as beneficio,
-        count(distinct cpf_beneficiario) as qtd_favorecido ,
+        count(distinct id_favorecido) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_beneficio), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_gas_povo') }}
+    from main
     group by 1,2,3
 ),
 
@@ -53,10 +72,10 @@ regiao_gas_povo as (
         'REGIAO' nivel,
         ano,
         'Gas do Povo' as beneficio,
-        count(distinct cpf_beneficiario) as qtd_favorecido ,
+        count(distinct id_favorecido) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_beneficio), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_gas_povo') }}
+    from main
     group by 1,2,3
 ),
 
