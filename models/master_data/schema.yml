@@ -7,6 +7,8 @@ sources:
       - name: raw_md_data
       - name: raw_md_portal
       - name: raw_md_siafi_ibge
+      - name: raw_md_tse_ibge
+        description: De-para oficial dos códigos territoriais do TSE e do IBGE.
 
 models:
 - name: dim_md_geo

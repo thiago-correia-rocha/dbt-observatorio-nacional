@@ -17,6 +17,9 @@ select
     ae.nis_beneficiario as nis_favorecido,
     ae.nome_beneficiario nome_favorecido,
     ae.valor_beneficio as valor_parcela,
+    ae.cpf_beneficiario,
+    ae.observacao,
+    ae.enquadramento,
     cast(current_timestamp as timestamp) as refresh_dt,
     ae.ano,
     ae.mes

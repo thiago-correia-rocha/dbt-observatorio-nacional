@@ -42,6 +42,46 @@
        {% set  campos = ['cod_ibge','nivel','descricao','ano','beneficio','qtd_favorecido','comparativo_beneficiario','comparativo_valor','pop_favorecido_perct','valor_parcela','qtd_municipios','valor_medio_parcela','ranking_estadual','ranking_nacional'] %}
     {% endif %}
 
+    {% if export == 'beneficio-todos' %}
+       {% set  campos =
+        [
+            "cod_ibge",
+            "nivel",
+            "descricao",
+            "ano",
+            "populacao",
+            "valor_parcela",
+            "valor_medio_parcela",
+            "pop_favorecido_perct",
+            "qtd_favorecido",
+            "ranking_nacional",
+            "ranking_estadual",
+            "ranking_nacional_valor",
+            "ranking_estadual_valor",
+            "bolsa_familia_valor",
+            "bolsa_familia_benef",
+            "bpc_valor",
+            "bpc_benef",
+            "peti_valor",
+            "peti_benef",
+            "pe_de_meia_valor",
+            "pe_de_meia_benef",
+            "auxilio_brasil_valor",
+            "auxilio_brasil_benef",
+            "gas_povo_valor",
+            "gas_povo_benef",
+            "garantia_safra_valor",
+            "garantia_safra_benef",
+            "seguro_defeso_valor",
+            "seguro_defeso_benef",
+            "auxilio_emergencial_valor",
+            "auxilio_emergencial_benef",
+            "auxilio_reconstrucao_valor",
+            "auxilio_reconstrucao_benef"
+        ]
+        %}
+    {% endif %}
+
     {% if execute %}
 
         {% do run_query('SELECT 1') %}

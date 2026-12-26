@@ -99,5 +99,31 @@
         );
     {% endcall %}
 
+{% call statement() %}
+    create external table if not exists master_data.raw_md_tse_ibge (
+        dt_geracao string,
+        hh_geracao string,
+        cd_uf_tse string,
+        cd_uf_ibge string,
+        sg_uf string,
+        nm_uf string,
+        cd_municipio_tse string,
+        nm_municipio_tse string,
+        cd_municipio_ibge string,
+        nm_municipio_ibge string
+    )
+    row format serde
+        'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+    with serdeproperties (
+        'separatorChar' = ';',
+        'quoteChar' = '"'
+    )
+    stored as textfile
+    location '{{ bucket() }}/raw/master_data/csv/raw_md_tse_ibge/'
+    tblproperties (
+        'skip.header.line.count' = '1'
+    )
+
+{% endcall %}
 
 {% endmacro %}

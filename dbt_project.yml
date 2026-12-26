@@ -98,3 +98,25 @@ models:
         +format: parquet
         +s3_data_naming: table
         +schema: master_data
+      refined:
+        +materialized: table
+        +format: parquet
+        +s3_data_naming: table
+        +schema: master_data
+
+    eleitoral:
+      refined:
+        +materialized: table
+        +format: parquet
+        +s3_data_naming: table
+        +schema: eleitoral
+      staging:
+        +materialized: table
+        +format: parquet
+        +s3_data_naming: table
+        +schema: eleitoral
+      augmented:
+        +materialized: table
+        +format: parquet
+        +s3_data_naming: table
+        +schema: eleitoral

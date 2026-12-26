@@ -1,0 +1,414 @@
+version: 2
+
+sources:
+  - name: eleitoral
+    tables:
+      - name: raw_tse_resultados_eleicoes
+      - name: raw_tse_perfil_candidato
+
+models:
+- name: rfn_tse_perfil_candidato
+  description: "Perfil das candidaturas por eleição e turno, com dados demográficos, filiação partidária e resultado. Remove registros idênticos dos arquivos nacionais e estaduais do TSE."
+  columns:
+    - name: dt_geracao
+      description: "Data de geração do arquivo pelo TSE."
+    - name: hh_geracao
+      description: "Hora de geração do arquivo pelo TSE."
+    - name: ano_eleicao
+      description: "Ano de realização da eleição."
+    - name: cd_tipo_eleicao
+      description: "Código do tipo de eleição."
+    - name: nm_tipo_eleicao
+      description: "Nome do tipo de eleição."
+    - name: nr_turno
+      description: "Número do turno da eleição."
+    - name: cd_eleicao
+      description: "Código da eleição no TSE."
+    - name: ds_eleicao
+      description: "Descrição da eleição."
+    - name: dt_eleicao
+      description: "Data de realização da votação."
+    - name: tp_abrangencia
+      description: "Abrangência territorial da eleição."
+    - name: sg_uf
+      description: "Sigla da unidade da Federação (UF)."
+    - name: sg_ue
+      description: "Sigla ou código da unidade eleitoral no TSE."
+    - name: nm_ue
+      description: "Nome da unidade eleitoral."
+    - name: cod_ibge
+      description: "Código IBGE do território identificado pelo nível geográfico."
+    - name: cod_ibge_uf
+      description: "Código IBGE da unidade da Federação."
+    - name: cod_ibge_regiao
+      description: "Código IBGE da região brasileira."
+    - name: nivel
+      description: "Nível da unidade eleitoral: Brasil (BR), unidade da Federação (UF) ou município (MU)."
+    - name: cd_cargo
+      description: "Código do cargo disputado."
+    - name: ds_cargo
+      description: "Nome do cargo disputado."
+    - name: sq_candidato
+      description: "Identificador sequencial da candidatura no TSE."
+    - name: nr_candidato
+      description: "Número do candidato na urna."
+    - name: nm_candidato
+      description: "Nome completo do candidato."
+    - name: nm_urna_candidato
+      description: "Nome do candidato exibido na urna."
+    - name: nm_social_candidato
+      description: "Nome social do candidato."
+    - name: cd_situacao_candidatura
+      description: "Código da situação da candidatura."
+    - name: ds_situacao_candidatura
+      description: "Situação da candidatura."
+    - name: tp_agremiacao
+      description: "Tipo de agremiação pela qual o candidato concorreu."
+    - name: nr_partido
+      description: "Número do partido do candidato."
+    - name: sg_partido
+      description: "Sigla do partido."
+    - name: nm_partido
+      description: "Nome do partido."
+    - name: nr_federacao
+      description: "Número da federação partidária."
+    - name: nm_federacao
+      description: "Nome da federação partidária."
+    - name: sg_federacao
+      description: "Sigla da federação partidária."
+    - name: ds_composicao_federacao
+      description: "Partidos que compõem a federação."
+    - name: sq_coligacao
+      description: "Identificador sequencial da coligação."
+    - name: nm_coligacao
+      description: "Nome da coligação."
+    - name: ds_composicao_coligacao
+      description: "Composição da coligação eleitoral."
+    - name: sg_uf_nascimento
+      description: "Sigla da UF de nascimento do candidato."
+    - name: nr_idade_data_posse
+      description: "Idade do candidato em anos na data da posse."
+    - name: cd_genero
+      description: "Código do gênero do candidato."
+    - name: ds_genero
+      description: "Gênero do candidato."
+    - name: cd_grau_instrucao
+      description: "Código do grau de instrução."
+    - name: ds_grau_instrucao
+      description: "Grau de instrução do candidato."
+    - name: cd_estado_civil
+      description: "Código do estado civil."
+    - name: ds_estado_civil
+      description: "Estado civil do candidato."
+    - name: cd_cor_raca
+      description: "Código da cor ou raça declarada."
+    - name: ds_cor_raca
+      description: "Cor ou raça declarada pelo candidato."
+    - name: cd_ocupacao
+      description: "Código da ocupação declarada."
+    - name: ds_ocupacao
+      description: "Ocupação declarada pelo candidato."
+    - name: cd_sit_tot_turno
+      description: "Código da situação do candidato na totalização do turno."
+    - name: ds_sit_tot_turno
+      description: "Situação do candidato após a totalização dos votos do turno."
+    - name: st_eleito
+      description: "Indica se o candidato foi eleito no turno, inclusive por quociente partidário ou média."
+    - name: st_eleito_titular
+      description: "Indica se o candidato foi eleito no turno para um dos cargos de código 1, 3, 5, 6, 7 ou 8."
+    - name: st_reeleicao
+      description: "Indica se o candidato concorreu à reeleição."
+    - name: st_declarar_bens
+      description: "Indica se o candidato declarou bens."
+    - name: vr_despesa_max_campanha
+      description: "Valor máximo de despesas de campanha informado pelo TSE."
+    - name: st_prest_contas
+      description: "Indica se o candidato prestou contas."
+    - name: refresh_dt
+      description: "Data e hora de atualização do modelo."
+    - name: ano
+      description: "Ano da eleição."
+    - name: turno
+      description: "Turno da eleição."
+
+- name: rfn_tse_resultados_eleicoes
+  description: "Votação nominal por candidato, município, zona eleitoral e turno, com a situação da candidatura e os códigos territoriais do IBGE."
+  columns:
+    - name: dt_geracao
+      description: "Data de geração do arquivo pelo TSE."
+    - name: hh_geracao
+      description: "Hora de geração do arquivo pelo TSE."
+    - name: ano_eleicao
+      description: "Ano de realização da eleição."
+    - name: cd_tipo_eleicao
+      description: "Código do tipo de eleição."
+    - name: nm_tipo_eleicao
+      description: "Nome do tipo de eleição."
+    - name: nr_turno
+      description: "Número do turno da eleição."
+    - name: cd_eleicao
+      description: "Código da eleição no TSE."
+    - name: ds_eleicao
+      description: "Descrição da eleição."
+    - name: dt_eleicao
+      description: "Data de realização da votação."
+    - name: tp_abrangencia
+      description: "Abrangência territorial da eleição."
+    - name: sg_uf
+      description: "Sigla da unidade da Federação (UF)."
+    - name: sg_ue
+      description: "Sigla ou código da unidade eleitoral no TSE."
+    - name: nm_ue
+      description: "Nome da unidade eleitoral."
+    - name: cd_municipio
+      description: "Código do município de votação no TSE."
+    - name: nm_municipio
+      description: "Nome do município de votação."
+    - name: nr_zona
+      description: "Número da zona eleitoral."
+    - name: cod_ibge
+      description: "Código IBGE do município de votação."
+    - name: cod_ibge_uf
+      description: "Código IBGE da unidade da Federação."
+    - name: cod_ibge_regiao
+      description: "Código IBGE da região brasileira."
+    - name: cd_cargo
+      description: "Código do cargo disputado."
+    - name: ds_cargo
+      description: "Nome do cargo disputado."
+    - name: sq_candidato
+      description: "Identificador sequencial da candidatura no TSE."
+    - name: nr_candidato
+      description: "Número do candidato na urna."
+    - name: nm_candidato
+      description: "Nome completo do candidato."
+    - name: nm_urna_candidato
+      description: "Nome do candidato exibido na urna."
+    - name: nm_social_candidato
+      description: "Nome social do candidato."
+    - name: cd_situacao_candidatura
+      description: "Código da situação da candidatura."
+    - name: ds_situacao_candidatura
+      description: "Situação da candidatura."
+    - name: cd_detalhe_situacao_cand
+      description: "Código do detalhamento da situação da candidatura."
+    - name: ds_detalhe_situacao_cand
+      description: "Detalhamento da situação da candidatura."
+    - name: cd_situacao_julgamento
+      description: "Código da situação do julgamento da candidatura."
+    - name: ds_situacao_julgamento
+      description: "Situação do julgamento da candidatura."
+    - name: cd_situacao_cassacao
+      description: "Código da situação da cassação."
+    - name: ds_situacao_cassacao
+      description: "Situação da cassação da candidatura."
+    - name: cd_situacao_dconst_diploma
+      description: "Código da situação da desconstituição do diploma."
+    - name: ds_situacao_dconst_diploma
+      description: "Situação da desconstituição do diploma."
+    - name: tp_agremiacao
+      description: "Tipo de agremiação pela qual o candidato concorreu."
+    - name: nr_partido
+      description: "Número do partido do candidato."
+    - name: sg_partido
+      description: "Sigla do partido."
+    - name: nm_partido
+      description: "Nome do partido."
+    - name: nr_federacao
+      description: "Número da federação partidária."
+    - name: nm_federacao
+      description: "Nome da federação partidária."
+    - name: sg_federacao
+      description: "Sigla da federação partidária."
+    - name: ds_composicao_federacao
+      description: "Partidos que compõem a federação."
+    - name: sq_coligacao
+      description: "Identificador sequencial da coligação."
+    - name: nm_coligacao
+      description: "Nome da coligação."
+    - name: ds_composicao_coligacao
+      description: "Composição da coligação eleitoral."
+    - name: st_voto_em_transito
+      description: "Indica se os votos correspondem à votação em trânsito."
+    - name: qt_votos_nominais
+      description: "Quantidade de votos nominais recebidos pelo candidato na zona eleitoral."
+    - name: nm_tipo_destinacao_votos
+      description: "Tipo de destinação dos votos do candidato."
+    - name: qt_votos_nominais_validos
+      description: "Quantidade de votos nominais válidos do candidato na zona eleitoral."
+    - name: cd_sit_tot_turno
+      description: "Código da situação do candidato na totalização do turno."
+    - name: ds_sit_tot_turno
+      description: "Situação do candidato após a totalização dos votos do turno."
+    - name: st_eleito
+      description: "Indica se o candidato foi eleito no turno, inclusive por quociente partidário ou média."
+    - name: st_eleito_titular
+      description: "Indica se o candidato foi eleito no turno para um dos cargos de código 1, 3, 5, 6, 7 ou 8."
+    - name: refresh_dt
+      description: "Data e hora de atualização do modelo."
+    - name: ano
+      description: "Ano da eleição."
+    - name: turno
+      description: "Turno da eleição."
+
+- name: aug_tse_composicao_partidaria
+  description: "Distribuição das cadeiras de senador e de deputado federal, estadual ou distrital por partido, ano, tipo de eleição e território."
+  columns:
+    - name: cod_ibge
+      description: "Código IBGE do território identificado pelo nível geográfico."
+    - name: nivel
+      description: "Nível de agregação das cadeiras: Brasil (BR), região (REGIAO) ou unidade da Federação (UF)."
+    - name: ano
+      description: "Ano da eleição."
+    - name: cd_tipo_eleicao
+      description: "Código do tipo de eleição."
+    - name: cd_cargo
+      description: "Código do cargo disputado."
+    - name: ds_cargo
+      description: "Nome do cargo disputado."
+    - name: nr_partido
+      description: "Número do partido."
+    - name: sg_partido
+      description: "Sigla do partido."
+    - name: nm_partido
+      description: "Nome do partido."
+    - name: qtd_cadeiras
+      description: "Número de candidatos distintos eleitos pelo partido para o cargo no território."
+    - name: total_cadeiras
+      description: "Total de cadeiras conquistadas por todos os partidos para o cargo no território, ano e tipo de eleição."
+    - name: cadeiras_perct
+      description: "Proporção das cadeiras do cargo conquistadas pelo partido no território, de 0 a 1."
+    - name: qtd_eleitos_qp
+      description: "Número de candidatos do partido eleitos por quociente partidário."
+    - name: qtd_eleitos_media
+      description: "Número de candidatos do partido eleitos por média."
+    - name: qtd_eleitos_majoritario
+      description: "Número de candidatos do partido eleitos pelo sistema majoritário."
+    - name: ranking_partido
+      description: "Posição do partido em ordem decrescente de cadeiras para o cargo no território, com a mesma posição em caso de empate."
+    - name: eleitos_qp_perct
+      description: "Proporção das cadeiras do partido conquistadas por quociente partidário, de 0 a 1."
+    - name: eleitos_media_perct
+      description: "Proporção das cadeiras do partido conquistadas por média, de 0 a 1."
+    - name: refresh_dt
+      description: "Data e hora de atualização do modelo."
+
+- name: aug_tse_eleitos
+  description: "Perfil dos titulares eleitos e votação obtida na respectiva circunscrição eleitoral no turno em que se elegeram."
+  columns:
+    - name: cod_ibge
+      description: "Código IBGE do território identificado pelo nível geográfico."
+    - name: nivel
+      description: "Nível da unidade eleitoral: Brasil (BR), unidade da Federação (UF) ou município (MU)."
+    - name: cod_ibge_uf
+      description: "Código IBGE da unidade da Federação."
+    - name: cod_ibge_regiao
+      description: "Código IBGE da região brasileira."
+    - name: ano
+      description: "Ano da eleição."
+    - name: turno
+      description: "Turno da eleição."
+    - name: cd_tipo_eleicao
+      description: "Código do tipo de eleição."
+    - name: cd_eleicao
+      description: "Código da eleição no TSE."
+    - name: cd_cargo
+      description: "Código do cargo disputado."
+    - name: ds_cargo
+      description: "Nome do cargo disputado."
+    - name: sg_ue
+      description: "Sigla ou código da unidade eleitoral no TSE."
+    - name: sq_candidato
+      description: "Identificador sequencial da candidatura no TSE."
+    - name: nr_candidato
+      description: "Número do candidato na urna."
+    - name: nm_candidato
+      description: "Nome completo do candidato."
+    - name: nm_urna_candidato
+      description: "Nome do candidato exibido na urna."
+    - name: nr_partido
+      description: "Número do partido do candidato."
+    - name: sg_partido
+      description: "Sigla do partido."
+    - name: nm_partido
+      description: "Nome do partido."
+    - name: sg_federacao
+      description: "Sigla da federação partidária."
+    - name: ds_genero
+      description: "Gênero do candidato."
+    - name: ds_cor_raca
+      description: "Cor ou raça declarada pelo candidato."
+    - name: ds_grau_instrucao
+      description: "Grau de instrução do candidato."
+    - name: ds_estado_civil
+      description: "Estado civil do candidato."
+    - name: ds_ocupacao
+      description: "Ocupação declarada pelo candidato."
+    - name: nr_idade_data_posse
+      description: "Idade do candidato em anos na data da posse."
+    - name: faixa_etaria
+      description: "Faixa etária do candidato na data da posse."
+    - name: sg_uf_nascimento
+      description: "Sigla da UF de nascimento do candidato."
+    - name: st_reeleicao
+      description: "Indica se o candidato concorreu à reeleição."
+    - name: ds_sit_tot_turno
+      description: "Situação do candidato após a totalização dos votos do turno."
+    - name: tipo_eleicao_candidato
+      description: "Critério de eleição do candidato: quociente partidário, média ou majoritário."
+    - name: qtd_votos_validos
+      description: "Votos nominais válidos recebidos pelo candidato no território e turno."
+    - name: total_votos_validos
+      description: "Soma dos votos nominais válidos de todos os candidatos ao cargo na mesma eleição, unidade eleitoral, território e turno."
+    - name: votos_validos_perct
+      description: "Proporção dos votos nominais válidos do território atribuída ao candidato na disputa e no turno, de 0 a 1."
+    - name: ranking_votacao_territorio
+      description: "Posição do candidato por votos nominais válidos no território e turno, em ordem decrescente, com a mesma posição em caso de empate."
+    - name: refresh_dt
+      description: "Data e hora de atualização do modelo."
+
+- name: aug_tse_resultados_eleicoes
+  description: "Resultados das eleições para presidente e governador por candidato, turno e território, com a classificação local e a identificação do turno decisivo."
+  columns:
+    - name: cod_ibge
+      description: "Código IBGE do território identificado pelo nível geográfico."
+    - name: nivel
+      description: "Nível de apuração: Brasil (BR), região (REGIAO), unidade da Federação (UF), município (MU) ou exterior (EXT)."
+    - name: ano
+      description: "Ano da eleição."
+    - name: turno
+      description: "Turno da eleição."
+    - name: cd_tipo_eleicao
+      description: "Código do tipo de eleição."
+    - name: cd_eleicao
+      description: "Código da eleição no TSE."
+    - name: cd_cargo
+      description: "Código do cargo disputado."
+    - name: ds_cargo
+      description: "Nome do cargo disputado."
+    - name: sg_ue
+      description: "Sigla ou código da unidade eleitoral no TSE."
+    - name: sq_candidato
+      description: "Identificador sequencial da candidatura no TSE."
+    - name: nr_candidato
+      description: "Número do candidato na urna."
+    - name: nm_urna_candidato
+      description: "Nome do candidato exibido na urna."
+    - name: sg_partido
+      description: "Sigla do partido."
+    - name: qtd_votos_validos
+      description: "Votos nominais válidos recebidos pelo candidato no território e turno."
+    - name: total_votos_validos
+      description: "Soma dos votos nominais válidos de todos os candidatos ao cargo na mesma eleição, unidade eleitoral, território e turno."
+    - name: votos_validos_perct
+      description: "Proporção dos votos nominais válidos do território atribuída ao candidato na disputa e no turno, de 0 a 1."
+    - name: ranking_votacao_territorio
+      description: "Posição do candidato por votos nominais válidos no território e turno, em ordem decrescente, com a mesma posição em caso de empate."
+    - name: st_eleito_titular
+      description: "Indica se o candidato foi eleito no turno para um dos cargos de código 1, 3, 5, 6, 7 ou 8."
+    - name: st_mais_votado_territorio
+      description: "Indica se o candidato obteve a maior votação válida no território, inclusive em caso de empate, com pelo menos um voto válido."
+    - name: st_turno_final
+      description: "Indica se o turno corresponde ao último em que houve titular eleito para o cargo na unidade eleitoral, conforme a apuração no nível Brasil."
+    - name: refresh_dt
+      description: "Data e hora de atualização do modelo."

@@ -4,6 +4,26 @@
 ) }}
 
 with
+
+main as (
+    select
+        *,
+        concat(
+            nullif(trim(cpf_beneficiario), ''),
+            '|',
+            nullif(
+                upper(
+                    regexp_replace(
+                        trim(nome_favorecido), '\s+', ' '
+                    )
+                ),
+                ''
+            )
+        ) as id_favorecido
+    from {{ ref('rfn_portal_transparencia_emergencial') }}
+    where trim(observacao) = 'Não há'
+),
+
 -- MU
 municipio_emergencial as (
     select
@@ -11,10 +31,10 @@ municipio_emergencial as (
         'MU' nivel,
         ano,
         'Auxilio Emergencial' as beneficio,
-        count(distinct nis_favorecido) as qtd_favorecido ,
+        count(distinct id_favorecido) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_emergencial') }}
+    from main
     group by 1,2,3
 ),
 
@@ -25,10 +45,10 @@ brasil_emergencial as (
         'BR' nivel,
         ano,
         'Auxilio Emergencial' as beneficio,
-        count(distinct nis_favorecido) as qtd_favorecido ,
+        count(distinct id_favorecido) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_emergencial') }}
+    from main
     group by 1,2,3
 ),
 
@@ -39,10 +59,10 @@ uf_emergencial as (
         'UF' nivel,
         ano,
         'Auxilio Emergencial' as beneficio,
-        count(distinct nis_favorecido) as qtd_favorecido ,
+        count(distinct id_favorecido) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_emergencial') }}
+    from main
     group by 1,2,3
 ),
 
@@ -53,13 +73,12 @@ regiao_emergencial as (
         'REGIAO' nivel,
         ano,
         'Auxilio Emergencial' as beneficio,
-        count(distinct nis_favorecido) as qtd_favorecido ,
+        count(distinct id_favorecido) as qtd_favorecido ,
         sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_emergencial') }}
+    from main
     group by 1,2,3
 ),
-
 
 -- Consolidação dos quatro níveis geográficos
 final as (

@@ -4,6 +4,23 @@
 ) }}
 
 with
+
+main as (
+    select
+        cod_ibge,
+        cast(
+            year(
+                try(
+                    date_parse(
+                        trim(data_efetivacao_parcela), '%d/%m/%Y'
+                    )
+                )
+            ) as varchar
+        ) as ano,
+        valor_parcela
+    from {{ ref('rfn_portal_transparencia_reconstrucao') }}
+),
+
 -- MU
 municipio_reconstrucao as (
     select
@@ -11,10 +28,10 @@ municipio_reconstrucao as (
         'MU' nivel,
         ano,
         'Auxilio Reconstrucao' as beneficio,
-        count(distinct cpf_favorecido) as qtd_favorecido ,
-        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
+        count(*) as qtd_favorecido,
+        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_reconstrucao') }}
+    from main
     group by 1,2,3
 ),
 
@@ -25,10 +42,10 @@ brasil_reconstrucao as (
         'BR' nivel,
         ano,
         'Auxilio Reconstrucao' as beneficio,
-        count(distinct cpf_favorecido) as qtd_favorecido ,
-        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
+        count(*) as qtd_favorecido,
+        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_reconstrucao') }}
+    from main
     group by 1,2,3
 ),
 
@@ -39,10 +56,10 @@ uf_reconstrucao as (
         'UF' nivel,
         ano,
         'Auxilio Reconstrucao' as beneficio,
-        count(distinct cpf_favorecido) as qtd_favorecido ,
-        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
+        count(*) as qtd_favorecido,
+        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_reconstrucao') }}
+    from main
     group by 1,2,3
 ),
 
@@ -53,13 +70,12 @@ regiao_reconstrucao as (
         'REGIAO' nivel,
         ano,
         'Auxilio Reconstrucao' as beneficio,
-        count(distinct cpf_favorecido) as qtd_favorecido ,
-        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as  valor_parcela,
+        count(*) as qtd_favorecido,
+        sum(try_cast(replace(trim(valor_parcela), ',', '.') as double)) as valor_parcela,
         count(distinct cod_ibge) as qtd_municipios
-    from {{ ref('rfn_portal_transparencia_reconstrucao') }}
+    from main
     group by 1,2,3
 ),
-
 
 -- Consolidação dos quatro níveis geográficos
 final as (
@@ -72,10 +88,10 @@ final as (
     select * from regiao_reconstrucao
 )
 
-
 ----
 select
     *,
     valor_parcela/qtd_favorecido as valor_medio_parcela,
     cast(current_timestamp as timestamp) as refresh_dt
 from final
+where ano is not null
