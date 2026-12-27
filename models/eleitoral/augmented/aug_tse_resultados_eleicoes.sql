@@ -74,6 +74,10 @@ final as (
 )
 
 select
-    *,
+    a.*,
+    case when a.nivel = 'EXT' then 'Exterior' else geo.descricao end as descricao,
     cast(current_timestamp as timestamp) as refresh_dt
-from final
+from final a
+left join {{ ref('dim_md_geo') }} geo
+    on a.cod_ibge = geo.cod_ibge
+    and a.nivel = geo.nivel

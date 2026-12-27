@@ -290,6 +290,8 @@ models:
       description: "Proporção das cadeiras do partido conquistadas por quociente partidário, de 0 a 1."
     - name: eleitos_media_perct
       description: "Proporção das cadeiras do partido conquistadas por média, de 0 a 1."
+    - name: descricao
+      description: "Nome do Brasil, da região ou da unidade da Federação que agrega as cadeiras."
     - name: refresh_dt
       description: "Data e hora de atualização do modelo."
 
@@ -364,6 +366,8 @@ models:
       description: "Proporção dos votos nominais válidos do território atribuída ao candidato na disputa e no turno, de 0 a 1."
     - name: ranking_votacao_territorio
       description: "Posição do candidato por votos nominais válidos no território e turno, em ordem decrescente, com a mesma posição em caso de empate."
+    - name: descricao
+      description: "Nome do território da candidatura eleita."
     - name: refresh_dt
       description: "Data e hora de atualização do modelo."
 
@@ -410,5 +414,7 @@ models:
       description: "Indica se o candidato obteve a maior votação válida no território, inclusive em caso de empate, com pelo menos um voto válido."
     - name: st_turno_final
       description: "Indica se o turno corresponde ao último em que houve titular eleito para o cargo na unidade eleitoral, conforme a apuração no nível Brasil."
+    - name: descricao
+      description: "Nome do território de votação ou Exterior para o nível EXT."
     - name: refresh_dt
       description: "Data e hora de atualização do modelo."

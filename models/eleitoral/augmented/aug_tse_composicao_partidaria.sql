@@ -47,6 +47,10 @@ indicadores as (
 )
 
 select
-    *,
+    a.*,
+    geo.descricao,
     cast(current_timestamp as timestamp) as refresh_dt
-from indicadores
+from indicadores a
+left join {{ ref('dim_md_geo') }} geo
+    on a.cod_ibge = geo.cod_ibge
+    and a.nivel = geo.nivel
