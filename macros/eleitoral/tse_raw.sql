@@ -1,6 +1,14 @@
 {% macro tse_raw() %}
+    {% do recria_tse_raw(bucket()) %}
+{% endmacro %}
+
+{% macro recria_tse_raw(bucket_origem) %}
     {% call statement() %}
         create database if not exists eleitoral;
+    {% endcall %}
+
+    {% call statement('drop_raw_tse_resultados_eleicoes') %}
+        drop table if exists eleitoral.raw_tse_resultados_eleicoes;
     {% endcall %}
 
     {% call statement() %}
@@ -61,11 +69,15 @@
             turno string
         )
         stored as parquet
-        location '{{ bucket() }}/raw/eleitoral/tse/parquet/resultados_eleicoes/'
+        location '{{ bucket_origem }}/raw/eleitoral/tse/parquet/resultados_eleicoes/'
     {% endcall %}
 
     {% call statement() %}
         msck repair table eleitoral.raw_tse_resultados_eleicoes;
+    {% endcall %}
+
+    {% call statement('drop_raw_tse_perfil_candidato') %}
+        drop table if exists eleitoral.raw_tse_perfil_candidato;
     {% endcall %}
 
     {% call statement() %}
@@ -131,7 +143,7 @@
             turno string
         )
         stored as parquet
-        location '{{ bucket() }}/raw/eleitoral/tse/parquet/perfil_candidatos/'
+        location '{{ bucket_origem }}/raw/eleitoral/tse/parquet/perfil_candidatos/'
     {% endcall %}
 
     {% call statement() %}

@@ -1,6 +1,7 @@
 {{ config(
         tags = ['eleitoral', 'tse', 'eleicoes', 'composicao partidaria'],
-        s3_data_dir = bucket() ~ '/augmented/eleitoral/tse/parquet/'
+        s3_data_dir = bucket() ~ '/augmented/eleitoral/tse/parquet/',
+        post_hook = ["{{ exporta_tse_json(this,'composicao-partidaria',\"1=1\",'augmented') }}"]
 ) }}
 
 with
